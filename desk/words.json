@@ -1,0 +1,11 @@
+{
+  "slug": "sign-language-3d",
+  "title": "Open 3D Sign Language Atlas",
+  "summary": "An open CC0 animated 3D ASL Sign Language Atlas built in Blender with a sculpted alabaster mannequin, 22-DOF articulated hands, brushed-bronze joints, and luminous golden/cyan motion trails.",
+  "item_one": "sign",
+  "item_many": "signs",
+  "built_one": "animated sign",
+  "built_many": "animated signs",
+  "whole_name": "sign atlas",
+  "site_label": "Open the 3D sign atlas"
+}

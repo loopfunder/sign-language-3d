@@ -1,0 +1,73 @@
+{
+  "item_id": "s016",
+  "title": "WORLD — Orbiting W-Hand Globe",
+  "points": 8,
+  "slot_kind": "bundle",
+  "slot_path": "parts/s016",
+  "acceptance": "Pass tools/desk-check/local.mjs (2500..65000 unique tris, >= 3 PBR materials, >= 2 baked textures, >= 1 glTF animation clip, pedestal grounded on Y = 0.0 m inside 2.4x2.4x2.2 m, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
+  "brief": "WORLD — Orbiting W-Hand Globe\n\nDominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.\n\nKinematics: Handedness 2-hand · Handshape W_THREE · Location Center chest orbit.\nUse the shared sculpted alabaster mannequin & 22-DOF articulated hand rig in tools/rig/signer_rig.py (matte warm alabaster porcelain + brushed-bronze joints + honed dark-slate pedestal grounded at Blender Z = 0.0 m / glTF Y = 0.0 m). Animate smoothly over frames 1..60 (24 fps) with frame 30 set to the peak expressive apex pose, and include luminous gold (right hand) / cyan (left hand) 3D beveled motion trail arcs.\nExport embedded glTF 2.0 to parts/s016/part.gltf plus parts/s016/part.json (<= 2 MiB) or upload a Rung 2 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/s016",
+  "detail": {
+    "summary": "Dominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.",
+    "tier": "standard",
+    "gloss": "WORLD",
+    "category": "Nature",
+    "handedness": "2-hand",
+    "handshape": "W_THREE",
+    "location": "Center chest orbit",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+    },
+    "preview": "thumbs/slot-s016.svg",
+    "needs": [
+      "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json (<= 2 MiB)",
+      "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+      "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+    ]
+  },
+  "spec": {
+    "gloss": "WORLD",
+    "category": "Nature",
+    "handedness": "2-hand",
+    "handshape": "W_THREE",
+    "location": "Center chest orbit",
+    "motion_arc": "orbit_ring",
+    "tier": "standard",
+    "height_band": {
+      "min_m": 0.75,
+      "max_m": 2.2
+    },
+    "envelope": {
+      "min": [
+        -1.2,
+        -0.02,
+        -1.2
+      ],
+      "max": [
+        1.2,
+        2.2,
+        1.2
+      ]
+    },
+    "ground_plane": {
+      "axis": "y",
+      "value": 0,
+      "label": "studio pedestal floor Y = 0.0 m"
+    },
+    "tolerance_m": 0.03,
+    "limits": {
+      "max_bytes": 2097152,
+      "max_files": 2,
+      "min_triangles": 2500,
+      "max_triangles": 65000,
+      "min_materials": 3,
+      "min_textures": 2,
+      "min_animations": 1,
+      "max_texture_dim": 2048,
+      "min_off_axis_area_share": 0.35,
+      "min_distinct_normals": 36,
+      "min_distance": 0.005
+    }
+  }
+}

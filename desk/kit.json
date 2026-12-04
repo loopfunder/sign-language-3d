@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "catalog": "parts",
+  "index": "parts/index.json",
+  "checker": "sign-part.mjs",
+  "stage": "sign-part",
+  "registry": "build-parts-index.mjs",
+  "slotKind": "bundle",
+  "probeFile": "part.json",
+  "seedIds": [],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "vendor",
+    "parts",
+    "thumbs",
+    "shots",
+    "docs",
+    "LICENSE",
+    "LICENSE-ASSETS"
+  ]
+}

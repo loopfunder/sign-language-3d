@@ -1,0 +1,638 @@
+// Interactive 3D Sign Language Playback Studio (Three.js + AnimationMixer + PMREM studio lighting).
+// Supports native glTF 2.0 animations, speed control, frame-by-frame timeline scrubbing,
+// Motion Trails toggle, 4 camera presets, sequential Phrase Queue callbacks, and an interactive
+// alabaster + luminous arc preview when inspecting open sign slots.
+import * as THREE from '../vendor/three.mjs';
+import { loadAnimatedSignModel } from './gltf-loader.js';
+
+export const CAMERA_PRESETS = {
+  front: {
+    label: 'Front Studio',
+    pos: [0.0, 1.06, 2.38],
+    target: [0.0, 0.88, 0.0],
+  },
+  three_quarter: {
+    label: '3/4 Orbit',
+    pos: [1.34, 1.24, 1.96],
+    target: [0.0, 0.88, 0.0],
+  },
+  pov: {
+    label: "Signer's POV",
+    pos: [0.0, 1.38, -0.82],
+    target: [0.0, 1.02, 0.85],
+  },
+  hands: {
+    label: 'Hand Close-up',
+    pos: [-0.22, 1.18, 1.12],
+    target: [-0.14, 1.05, 0.14],
+  },
+};
+
+function buildStudioEnvironment(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x101622);
+
+  // Overhead warm softbox panel
+  const topPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 6),
+    new THREE.MeshBasicMaterial({ color: 0xfff5e4, side: THREE.DoubleSide }),
+  );
+  topPanel.position.set(0, 4.5, 0.5);
+  topPanel.rotation.x = Math.PI / 2;
+  envScene.add(topPanel);
+
+  // Key softbox left-front
+  const keyPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(4, 3),
+    new THREE.MeshBasicMaterial({ color: 0xffe8cc, side: THREE.DoubleSide }),
+  );
+  keyPanel.position.set(-4.2, 2.2, 3.0);
+  keyPanel.lookAt(0, 1, 0);
+  envScene.add(keyPanel);
+
+  // Cool fill softbox right
+  const fillPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.5, 3.5),
+    new THREE.MeshBasicMaterial({ color: 0x99bddb, side: THREE.DoubleSide }),
+  );
+  fillPanel.position.set(4.5, 1.8, 2.2);
+  fillPanel.lookAt(0, 1, 0);
+  envScene.add(fillPanel);
+
+  // Warm rim panel behind
+  const rimPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.8, 2.6),
+    new THREE.MeshBasicMaterial({ color: 0xf4c77c, side: THREE.DoubleSide }),
+  );
+  rimPanel.position.set(1.2, 2.8, -4.4);
+  rimPanel.lookAt(0, 1, 0);
+  envScene.add(rimPanel);
+
+  const rt = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return rt.texture;
+}
+
+function makeTrailCurve(arcKind, side) {
+  const s = side === 'left' ? 1 : -1;
+  switch (arcKind) {
+    case 'salute_out':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.11, 1.24, 0.14),
+        new THREE.Vector3(-0.22, 1.28, 0.24),
+        new THREE.Vector3(-0.36, 1.30, 0.32),
+        new THREE.Vector3(-0.48, 1.26, 0.36),
+      ]);
+    case 'chin_forward':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.02, 1.16, 0.14),
+        new THREE.Vector3(-0.05, 1.12, 0.28),
+        new THREE.Vector3(-0.08, 1.03, 0.42),
+        new THREE.Vector3(-0.10, 0.94, 0.50),
+      ]);
+    case 'rise_out':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.12, 0.86, 0.20),
+        new THREE.Vector3(-0.22, 1.02, 0.26),
+        new THREE.Vector3(-0.30, 1.20, 0.30),
+        new THREE.Vector3(-0.36, 1.32, 0.34),
+      ]);
+    case 'lift_to_brow':
+      return side === 'left'
+        ? new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.24, 0.82, 0.26),
+            new THREE.Vector3(0.14, 0.84, 0.30),
+            new THREE.Vector3(0.06, 0.84, 0.30),
+          ])
+        : new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.04, 0.86, 0.30),
+            new THREE.Vector3(-0.08, 1.04, 0.26),
+            new THREE.Vector3(-0.06, 1.22, 0.20),
+            new THREE.Vector3(-0.02, 1.30, 0.15),
+          ]);
+    case 'sym_out':
+    case 'dual_circle':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(s * 0.04, 0.96, 0.26),
+        new THREE.Vector3(s * 0.22, 0.98, 0.32),
+        new THREE.Vector3(s * 0.30, 0.92, 0.40),
+        new THREE.Vector3(s * 0.14, 0.88, 0.46),
+      ]);
+    case 'dual_lift':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(s * 0.14, 0.78, 0.28),
+        new THREE.Vector3(s * 0.16, 0.98, 0.30),
+        new THREE.Vector3(s * 0.18, 1.20, 0.28),
+      ]);
+    case 'orbit_ring':
+    case 'chest_circle':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.14, 0.96, 0.28),
+        new THREE.Vector3(0.0, 1.08, 0.30),
+        new THREE.Vector3(0.14, 0.96, 0.28),
+        new THREE.Vector3(0.0, 0.84, 0.28),
+        new THREE.Vector3(-0.12, 0.94, 0.28),
+      ]);
+    case 'wave_conduct':
+    case 'dual_wave':
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(s * 0.32, 0.96, 0.28),
+        new THREE.Vector3(s * 0.16, 1.08, 0.34),
+        new THREE.Vector3(0.0, 0.94, 0.38),
+        new THREE.Vector3(-s * 0.18, 1.06, 0.36),
+      ]);
+    default:
+      return new THREE.CatmullRomCurve3([
+        new THREE.Vector3(s * 0.12, 1.06, 0.18),
+        new THREE.Vector3(s * 0.24, 1.14, 0.28),
+        new THREE.Vector3(s * 0.36, 1.18, 0.34),
+      ]);
+  }
+}
+
+function buildOpenSlotSculptPreview(item) {
+  const root = new THREE.Group();
+  root.name = `Preview_${item.id}`;
+
+  const alabasterMat = new THREE.MeshStandardMaterial({
+    color: 0xeae3d8,
+    roughness: 0.36,
+    metalness: 0.02,
+  });
+  const bronzeMat = new THREE.MeshStandardMaterial({
+    color: 0xb08652,
+    roughness: 0.28,
+    metalness: 0.86,
+  });
+  const slateMat = new THREE.MeshStandardMaterial({
+    color: 0x1b212c,
+    roughness: 0.48,
+    metalness: 0.08,
+  });
+
+  // Pedestal grounded cleanly at Y = 0
+  const baseLower = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.07, 36), slateMat);
+  baseLower.position.y = 0.035;
+  baseLower.castShadow = true;
+  baseLower.receiveShadow = true;
+  root.add(baseLower);
+
+  const baseUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.29, 0.14, 36), slateMat);
+  baseUpper.position.y = 0.14;
+  baseUpper.castShadow = true;
+  baseUpper.receiveShadow = true;
+  root.add(baseUpper);
+
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.007, 12, 40), bronzeMat);
+  ring1.rotation.x = Math.PI / 2;
+  ring1.position.y = 0.205;
+  root.add(ring1);
+
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.072, 0.19, 28), bronzeMat);
+  col.position.y = 0.30;
+  col.castShadow = true;
+  root.add(col);
+
+  // Sculpted torso bust-to-waist
+  const torsoPts = [
+    new THREE.Vector2(0.00, 0.39),
+    new THREE.Vector2(0.12, 0.40),
+    new THREE.Vector2(0.13, 0.50),
+    new THREE.Vector2(0.17, 0.68),
+    new THREE.Vector2(0.21, 0.90),
+    new THREE.Vector2(0.19, 0.99),
+    new THREE.Vector2(0.07, 1.05),
+    new THREE.Vector2(0.05, 1.07),
+  ];
+  const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 32), alabasterMat);
+  torso.scale.set(1.0, 1.0, 0.64);
+  torso.castShadow = true;
+  torso.receiveShadow = true;
+  root.add(torso);
+
+  const neckCollar = new THREE.Mesh(new THREE.TorusGeometry(0.060, 0.006, 10, 28), bronzeMat);
+  neckCollar.rotation.x = Math.PI / 2;
+  neckCollar.position.y = 1.06;
+  root.add(neckCollar);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.11, 24), alabasterMat);
+  neck.position.y = 1.11;
+  neck.castShadow = true;
+  root.add(neck);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.088, 28, 20), alabasterMat);
+  head.scale.set(0.88, 1.24, 1.02);
+  head.position.set(0, 1.26, 0.006);
+  head.castShadow = true;
+  root.add(head);
+
+  // Shoulder caps & resting sculpted arms
+  for (const s of [-1, 1]) {
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 18, 14), bronzeMat);
+    sh.position.set(s * 0.22, 0.95, 0);
+    sh.castShadow = true;
+    root.add(sh);
+
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.20, 8, 16), alabasterMat);
+    upper.position.set(s * 0.23, 0.80, 0.02);
+    upper.rotation.x = -0.14;
+    upper.castShadow = true;
+    root.add(upper);
+
+    const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.038, 14, 10), bronzeMat);
+    elbow.position.set(s * 0.23, 0.67, 0.05);
+    root.add(elbow);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.18, 8, 16), alabasterMat);
+    forearm.position.set(s * 0.20, 0.61, 0.14);
+    forearm.rotation.x = -0.82;
+    forearm.rotation.z = s * 0.18;
+    forearm.castShadow = true;
+    root.add(forearm);
+  }
+
+  // Luminous Gold (Right) & optional Cyan (Left) kinematic study trails
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xf5be4f,
+    emissive: 0xf5b43c,
+    emissiveIntensity: 2.2,
+    roughness: 0.24,
+    metalness: 0.35,
+  });
+  const cyanMat = new THREE.MeshStandardMaterial({
+    color: 0x45cde8,
+    emissive: 0x35bfe0,
+    emissiveIntensity: 2.0,
+    roughness: 0.24,
+    metalness: 0.30,
+  });
+
+  const animatedMarkers = [];
+  const addTrail = (name, curve, mat) => {
+    const group = new THREE.Group();
+    group.name = name;
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.009, 10, false), mat);
+    tube.name = `${name}_Ribbon`;
+    group.add(tube);
+
+    const endPt = curve.getPoint(1);
+    const tangent = curve.getTangent(1).normalize();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.056, 12), mat);
+    cone.name = `${name}_Chevron`;
+    cone.position.copy(endPt);
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+    group.add(cone);
+
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), mat);
+    orb.name = `${name}_PulseOrb`;
+    group.add(orb);
+    animatedMarkers.push({ curve, orb });
+
+    root.add(group);
+  };
+
+  addTrail('Trail_Gold_Right', makeTrailCurve(item.motion_arc, 'right'), goldMat);
+  if (item.handedness === '2-hand') {
+    addTrail('Trail_Cyan_Left', makeTrailCurve(item.motion_arc, 'left'), cyanMat);
+  }
+
+  return { root, animatedMarkers, duration: 2.5 };
+}
+
+export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus } = {}) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b0f17);
+  scene.fog = new THREE.Fog(0x0b0f17, 6.5, 14.0);
+
+  const width = Math.max(container.clientWidth || 640, 320);
+  const height = Math.max(container.clientHeight || 480, 320);
+  const camera = new THREE.PerspectiveCamera(38, width / height, 0.05, 40);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(width, height);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  scene.environment = buildStudioEnvironment(renderer);
+
+  // 3-point softbox lighting
+  const hemi = new THREE.HemisphereLight(0xeef3ff, 0x1c2230, 0.65);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.2);
+  keyLight.position.set(-2.2, 3.2, 2.6);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 10;
+  keyLight.shadow.camera.left = -1.6;
+  keyLight.shadow.camera.right = 1.6;
+  keyLight.shadow.camera.top = 2.2;
+  keyLight.shadow.camera.bottom = -0.4;
+  keyLight.shadow.bias = -0.0004;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xaad0f5, 0.9);
+  fillLight.position.set(2.6, 1.8, 1.8);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xf6c978, 1.35);
+  rimLight.position.set(0.8, 2.5, -2.6);
+  scene.add(rimLight);
+
+  // Sleek dark-slate studio turntable stage
+  const stageGroup = new THREE.Group();
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x111723, roughness: 0.52, metalness: 0.14 });
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 0.04, 64), floorMat);
+  floor.position.y = -0.022;
+  floor.receiveShadow = true;
+  stageGroup.add(floor);
+
+  const outerRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.62, 0.635, 64),
+    new THREE.MeshBasicMaterial({ color: 0x3b4961, side: THREE.DoubleSide }),
+  );
+  outerRing.rotation.x = -Math.PI / 2;
+  outerRing.position.y = 0.001;
+  stageGroup.add(outerRing);
+
+  const innerRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.36, 0.37, 64),
+    new THREE.MeshBasicMaterial({ color: 0x8f6b3e, side: THREE.DoubleSide }),
+  );
+  innerRing.rotation.x = -Math.PI / 2;
+  innerRing.position.y = 0.0015;
+  stageGroup.add(innerRing);
+  scene.add(stageGroup);
+
+  // Orbit state with smooth camera preset interpolation
+  const camTarget = new THREE.Vector3(0, 0.88, 0);
+  const camGoalPos = new THREE.Vector3(...CAMERA_PRESETS.front.pos);
+  const camGoalTarget = new THREE.Vector3(...CAMERA_PRESETS.front.target);
+  camera.position.copy(camGoalPos);
+  camera.lookAt(camTarget);
+
+  let isDragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  let sphericalYaw = 0;
+  let sphericalPitch = 0.08;
+  let sphericalDist = 2.4;
+  let userOrbiting = false;
+
+  function syncSphericalFromCamera() {
+    const offset = camera.position.clone().sub(camTarget);
+    sphericalDist = Math.max(0.75, Math.min(5.5, offset.length()));
+    sphericalYaw = Math.atan2(offset.x, offset.z);
+    sphericalPitch = Math.asin(THREE.MathUtils.clamp(offset.y / sphericalDist, -0.75, 0.85));
+  }
+  syncSphericalFromCamera();
+
+  const dom = renderer.domElement;
+  dom.style.touchAction = 'none';
+  dom.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    userOrbiting = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    syncSphericalFromCamera();
+    dom.setPointerCapture?.(e.pointerId);
+  });
+  dom.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    sphericalYaw -= dx * 0.007;
+    sphericalPitch = THREE.MathUtils.clamp(sphericalPitch + dy * 0.006, -0.35, 1.05);
+    camera.position.set(
+      camTarget.x + sphericalDist * Math.cos(sphericalPitch) * Math.sin(sphericalYaw),
+      camTarget.y + sphericalDist * Math.sin(sphericalPitch),
+      camTarget.z + sphericalDist * Math.cos(sphericalPitch) * Math.cos(sphericalYaw),
+    );
+    camGoalPos.copy(camera.position);
+    camGoalTarget.copy(camTarget);
+  });
+  const endDrag = () => { isDragging = false; };
+  dom.addEventListener('pointerup', endDrag);
+  dom.addEventListener('pointercancel', endDrag);
+  dom.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    userOrbiting = true;
+    syncSphericalFromCamera();
+    sphericalDist = THREE.MathUtils.clamp(sphericalDist * (1 + e.deltaY * 0.001), 0.78, 4.8);
+    camera.position.set(
+      camTarget.x + sphericalDist * Math.cos(sphericalPitch) * Math.sin(sphericalYaw),
+      camTarget.y + sphericalDist * Math.sin(sphericalPitch),
+      camTarget.z + sphericalDist * Math.cos(sphericalPitch) * Math.cos(sphericalYaw),
+    );
+    camGoalPos.copy(camera.position);
+  }, { passive: false });
+
+  // Active sign state
+  let activeGroup = null;
+  let mixer = null;
+  let actions = [];
+  let previewMarkers = [];
+  let clipDuration = 2.5;
+  let currentTime = 0;
+  let isPlaying = true;
+  let playbackSpeed = 1.0;
+  let showTrails = true;
+  let loadSerial = 0;
+  let isPhraseMode = false;
+
+  const modelCache = new Map();
+
+  function applyTrailVisibility(root) {
+    if (!root) return;
+    root.traverse((obj) => {
+      const name = (obj.name || '').toLowerCase();
+      const matName = obj.material && !Array.isArray(obj.material) ? (obj.material.name || '').toLowerCase() : '';
+      if (name.includes('trail') || matName.includes('trail')) {
+        obj.visible = showTrails;
+      }
+    });
+  }
+
+  function clearActiveModel() {
+    if (mixer) {
+      mixer.stopAllAction();
+      mixer = null;
+    }
+    actions = [];
+    previewMarkers = [];
+    if (activeGroup) {
+      scene.remove(activeGroup);
+      activeGroup = null;
+    }
+  }
+
+  function setTimeNormalized(norm) {
+    const clamped = THREE.MathUtils.clamp(norm, 0, 1);
+    currentTime = clamped * clipDuration;
+    if (mixer && actions.length) {
+      for (const act of actions) {
+        act.time = Math.min(currentTime, act.getClip().duration);
+      }
+      mixer.update(0);
+    }
+    for (const m of previewMarkers) {
+      m.orb.position.copy(m.curve.getPoint(clamped));
+    }
+    onTimeUpdate?.(clamped, currentTime, clipDuration);
+  }
+
+  async function loadSign(item, { phraseMode = false } = {}) {
+    const token = ++loadSerial;
+    isPhraseMode = phraseMode;
+    clearActiveModel();
+
+    if (item.built && item.part?.gltfUrl) {
+      onStatus?.(`Loading animated 3D sign ${item.gloss}…`);
+      try {
+        let entry = modelCache.get(item.id);
+        if (!entry) {
+          entry = await loadAnimatedSignModel(item.part.gltfUrl);
+          modelCache.set(item.id, entry);
+        }
+        if (token !== loadSerial) return;
+        const root = entry.root;
+        activeGroup = root;
+        scene.add(root);
+        applyTrailVisibility(root);
+
+        if (entry.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(root);
+          clipDuration = Math.max(...entry.animations.map((c) => c.duration || 2.5), 0.5);
+          actions = entry.animations.map((clip) => {
+            const act = mixer.clipAction(clip);
+            act.setLoop(phraseMode ? THREE.LoopOnce : THREE.LoopRepeat, phraseMode ? 1 : Infinity);
+            act.clampWhenFinished = phraseMode;
+            act.reset();
+            act.play();
+            return act;
+          });
+        } else {
+          clipDuration = 2.5;
+        }
+        currentTime = 0;
+        setTimeNormalized(0);
+        onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (${entry.animations.length} animation clip${entry.animations.length === 1 ? '' : 's'})`);
+        return;
+      } catch (err) {
+        if (token !== loadSerial) return;
+        onStatus?.(`Preview fallback for ${item.gloss} (${err.message})`);
+      }
+    }
+
+    // Open slot interactive alabaster + motion trail preview
+    const preview = buildOpenSlotSculptPreview(item);
+    activeGroup = preview.root;
+    previewMarkers = preview.animatedMarkers;
+    clipDuration = preview.duration;
+    currentTime = 0;
+    scene.add(activeGroup);
+    applyTrailVisibility(activeGroup);
+    setTimeNormalized(0.5);
+    onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (open ticket kinematic preview)`);
+  }
+
+  function setCameraPreset(key) {
+    const preset = CAMERA_PRESETS[key] || CAMERA_PRESETS.front;
+    userOrbiting = false;
+    camGoalPos.set(...preset.pos);
+    camGoalTarget.set(...preset.target);
+  }
+
+  const clock = new THREE.Clock();
+  let rafId = 0;
+
+  function animate() {
+    rafId = requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.08);
+
+    // Smooth camera preset easing
+    if (!userOrbiting) {
+      camera.position.lerp(camGoalPos, 0.10);
+      camTarget.lerp(camGoalTarget, 0.10);
+    }
+    camera.lookAt(camTarget);
+
+    if (isPlaying && activeGroup) {
+      const step = dt * playbackSpeed;
+      currentTime += step;
+      if (currentTime >= clipDuration) {
+        if (isPhraseMode) {
+          currentTime = clipDuration;
+          if (mixer) {
+            for (const act of actions) act.time = act.getClip().duration;
+            mixer.update(0);
+          }
+          for (const m of previewMarkers) m.orb.position.copy(m.curve.getPoint(1));
+          onTimeUpdate?.(1, clipDuration, clipDuration);
+          isPhraseMode = false;
+          onClipEnd?.();
+        } else {
+          currentTime = currentTime % clipDuration;
+        }
+      }
+
+      const norm = clipDuration > 0 ? currentTime / clipDuration : 0;
+      if (mixer && actions.length) {
+        for (const act of actions) {
+          const d = act.getClip().duration || clipDuration;
+          act.time = Math.min(currentTime, d);
+        }
+        mixer.update(0);
+      }
+      for (const m of previewMarkers) {
+        m.orb.position.copy(m.curve.getPoint(norm));
+      }
+      onTimeUpdate?.(norm, currentTime, clipDuration);
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  const onResize = () => {
+    const w = Math.max(container.clientWidth || 640, 320);
+    const h = Math.max(container.clientHeight || 480, 320);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  };
+  window.addEventListener('resize', onResize);
+
+  return {
+    loadSign,
+    setPlaying(next) {
+      isPlaying = Boolean(next);
+    },
+    isPlaying: () => isPlaying,
+    setSpeed(mult) {
+      playbackSpeed = Number(mult) || 1.0;
+    },
+    scrubTo(norm) {
+      setTimeNormalized(norm);
+    },
+    setTrailsVisible(visible) {
+      showTrails = Boolean(visible);
+      applyTrailVisibility(activeGroup);
+    },
+    setCameraPreset,
+    dispose() {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+      renderer.dispose();
+    },
+  };
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#1e2736" stroke-width="0.6"/>
+    </pattern>
+    <linearGradient id="alabaster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ece2"/>
+      <stop offset="100%" stop-color="#cbc1b3"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c69b63"/>
+      <stop offset="100%" stop-color="#8c6438"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="180" rx="8" fill="#0d121a" stroke="#253042" stroke-width="1"/>
+  <rect x="10" y="32" width="220" height="122" rx="4" fill="#101722"/>
+  <rect x="10" y="32" width="220" height="122" rx="4" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.2" font-weight="700" letter-spacing="0.03em" fill="#f3eee6">S002 · THANK YOU</text>
+  <rect x="174" y="9" width="56" height="16" rx="8" fill="#215c54"/>
+  <text x="202" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.4" font-weight="700" fill="#d8f5ee">STARTER</text>
+  <line x1="10" y1="31" x2="230" y2="31" stroke="#243043" stroke-width="1"/>
+
+  <!-- Subtle dark-slate studio pedestal -->
+  <polygon points="88,148 152,148 145,137 95,137" fill="#1c2330" stroke="#39465c" stroke-width="1"/>
+  <line x1="94" y1="138" x2="146" y2="138" stroke="url(#bronze)" stroke-width="1.6"/>
+  <rect x="114" y="128" width="12" height="10" rx="2" fill="url(#bronze)"/>
+
+  <!-- Sculpted alabaster bust-to-waist mannequin silhouette -->
+  <path d="M102,128 L96,94 Q95,84 106,81 L114,79 L126,79 L134,81 Q145,84 144,94 L138,128 Z" fill="url(#alabaster)" fill-opacity="0.92" stroke="#d8cfc0" stroke-width="0.9"/>
+  <rect x="115" y="70" width="10" height="10" rx="3" fill="url(#alabaster)"/>
+  <ellipse cx="120" cy="58" rx="11.5" ry="14.5" fill="url(#alabaster)" stroke="#d8cfc0" stroke-width="0.9"/>
+
+  <!-- Brushed bronze shoulder & collar joint accents -->
+  <line x1="113" y1="79" x2="127" y2="79" stroke="url(#bronze)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="96" cy="87" r="4.2" fill="url(#bronze)"/>
+  <circle cx="144" cy="87" r="4.2" fill="url(#bronze)"/>
+  <line x1="102" y1="128" x2="138" y2="128" stroke="url(#bronze)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Luminous Golden (Right) & Cyan (Left) Kinematic Motion Arc Diagram -->
+  
+        <path d="M116,80 Q90,94 64,110" fill="none" stroke="#f5be4f" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="60,113 65,104 70,111" fill="#f5be4f"/>
+        <circle cx="116" cy="80" r="2.6" fill="#f5be4f"/>
+
+  <!-- Handshape & Handedness telemetry callout -->
+  <text x="16" y="45" font-family="ui-monospace,monospace" font-size="6.8" fill="#9fb0c8">1-HAND</text>
+  <text x="224" y="45" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#d9b26f">FLAT_OPEN</text>
+
+  <!-- Studio datum floor line -->
+  <line x1="18" y1="148" x2="222" y2="148" stroke="#3c4a61" stroke-width="1.2"/>
+
+  <!-- Footer -->
+  <text x="12" y="169" font-family="ui-monospace,monospace" font-size="7.4" fill="#9fb0c8">SIGN S002 · ASL ATLAS</text>
+  <text x="228" y="169" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="700" fill="#f5be4f">OPEN</text>
+</svg>

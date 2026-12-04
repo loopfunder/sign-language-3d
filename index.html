@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open 3D Sign Language Atlas</title>
+  <link rel="stylesheet" href="./src/desk-kit.css">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Open 3D Sign Language Atlas</div>
+    <nav class="nav-links">
+      <a href="#studio">3D Sign Studio</a>
+      <a href="#dictionary">All 30 Signs</a>
+      <a href="#credits">Credits</a>
+      <a href="https://loopfunder.com/help-build/sign-language-3d" target="_blank" rel="noopener">Contribute on Loopfunder</a>
+      <a href="./docs/FORMAT.md">Rig &amp; Format</a>
+      <a href="./docs/QUALITY.md">Quality Floor</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Open CC0 Animated 3D ASL Atlas · Rung 3</p>
+      <h1>Museum-grade 3D Sign Language, articulated in alabaster.</h1>
+      <p>
+        Every ASL sign is animated on a shared matte-alabaster mannequin with brushed-bronze joints,
+        22-DOF articulated hands, and luminous golden &amp; cyan motion trail ribbons — exported as
+        self-contained Blender glTF 2.0 bundles for open learning and phrase playback.
+      </p>
+      <div id="atlas-stats" class="stats-pill">Loading 30-sign ASL atlas…</div>
+    </div>
+    <div class="hero-media">
+      <img
+        class="hero-shot"
+        src="https://pub-4c92e054dece478c92464da0cdbbdf61.r2.dev/worlds/sign-language-3d/world.jpg"
+        alt="Sculpted alabaster mannequin with brushed-bronze joints and luminous golden ASL motion trail"
+        loading="eager"
+        decoding="async"
+        onerror="this.onerror=null;this.src='./shots/world.jpg'"
+      >
+    </div>
+  </section>
+
+  <main id="studio" class="workspace">
+    <section class="viewer-card">
+      <div class="toolbar">
+        <div class="toolbar-group" role="group" aria-label="Playback">
+          <button id="btn-play" class="btn btn-accent" type="button" aria-pressed="true">Pause</button>
+          <div id="speed-group" class="segmented" role="group" aria-label="Playback speed">
+            <button class="btn" type="button" data-speed="0.25">0.25×</button>
+            <button class="btn" type="button" data-speed="0.5">0.5×</button>
+            <button class="btn is-active" type="button" data-speed="1">1.0×</button>
+          </div>
+          <button id="btn-trails" class="btn is-active" type="button" aria-pressed="true">Motion Trails: On</button>
+        </div>
+
+        <div id="camera-group" class="toolbar-group" role="group" aria-label="Camera presets">
+          <button class="btn is-active" type="button" data-cam="front">Front Studio</button>
+          <button class="btn" type="button" data-cam="three_quarter">3/4 Orbit</button>
+          <button class="btn" type="button" data-cam="pov">Signer's POV</button>
+          <button class="btn" type="button" data-cam="hands">Hand Close-up</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage"></div>
+        <div id="studio-hud" class="studio-hud" aria-live="polite">SIGN S001 · HELLO</div>
+      </div>
+
+      <div class="scrubber-bar">
+        <label class="scrubber-label" for="timeline-scrubber">Timeline</label>
+        <input id="timeline-scrubber" type="range" min="0" max="100" value="0" aria-label="Animation timeline scrubber">
+        <span id="timeline-readout" class="scrubber-readout">0% · F01/60</span>
+      </div>
+
+      <div class="phrase-panel">
+        <div class="phrase-header">
+          <span class="phrase-title">Phrase Queue</span>
+          <div class="phrase-actions">
+            <button id="btn-phrase-play" class="btn btn-accent" type="button" disabled>Play Phrase</button>
+            <button id="btn-phrase-clear" class="btn" type="button" disabled>Clear</button>
+          </div>
+        </div>
+        <div id="phrase-queue" class="phrase-queue"></div>
+        <div id="phrase-chips" class="phrase-chips" aria-label="Quick add sign chips"></div>
+      </div>
+
+      <div class="live-strip">
+        <label><input id="live-toggle" type="checkbox"> Live desk activity</label>
+        <label><input id="presence-toggle" type="checkbox"> Share live presence</label>
+        <span id="live-status">Live activity off</span>
+      </div>
+    </section>
+
+    <aside id="inspector" class="inspector" aria-live="polite">
+      <p>Select any ASL sign to inspect its 22-DOF handshape, trajectory arc, and contribution brief.</p>
+    </aside>
+  </main>
+
+  <section id="dictionary" class="section">
+    <div class="section-head">
+      <h2>30-Sign ASL Dictionary</h2>
+      <div class="filters">
+        <input id="sign-search" class="search-input" type="search" placeholder="Search gloss, handshape, category…">
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <select id="tier-filter" aria-label="Filter by status or tier">
+          <option value="all">All 30 signs</option>
+          <option value="built">Published signs</option>
+          <option value="open">Open tickets</option>
+          <option value="starter">Starter (5 pts)</option>
+          <option value="standard">Standard (8 pts)</option>
+          <option value="showcase">Showcase (12 pts)</option>
+        </select>
+      </div>
+    </div>
+    <div id="sign-list" class="sign-grid"></div>
+  </section>
+
+  <section id="credits" class="section">
+    <div class="section-head">
+      <h2>Atlas Credits</h2>
+    </div>
+    <div class="credits-box">
+      <h3>Sign Animators &amp; Sculptors</h3>
+      <ul id="credits-list"></ul>
+    </div>
+  </section>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

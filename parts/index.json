@@ -1,0 +1,1663 @@
+{
+  "version": 1,
+  "project": "sign-language-3d",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 30,
+    "built": 0,
+    "open": 30
+  },
+  "credits": [],
+  "items": [
+    {
+      "id": "s001",
+      "item_id": "s001",
+      "gloss": "HELLO",
+      "title": "HELLO — Temple Salute Greeting",
+      "category": "Greetings",
+      "handedness": "1-hand",
+      "handshape": "FLAT_B",
+      "location": "Right temple -> outward",
+      "motion_arc": "salute_out",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s001.svg",
+      "detail": {
+        "summary": "Dominant flat-B hand touches near the right temple and sweeps smoothly outward and slightly forward along a golden arc, accompanied by a gentle welcoming head tilt.",
+        "tier": "starter",
+        "gloss": "HELLO",
+        "category": "Greetings",
+        "handedness": "1-hand",
+        "handshape": "FLAT_B",
+        "location": "Right temple -> outward",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s001.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s001/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s002",
+      "item_id": "s002",
+      "gloss": "THANK YOU",
+      "title": "THANK YOU — Chin Forward Arc",
+      "category": "Greetings",
+      "handedness": "1-hand",
+      "handshape": "FLAT_OPEN",
+      "location": "Chin -> forward & down",
+      "motion_arc": "chin_forward",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s002.svg",
+      "detail": {
+        "summary": "Dominant flat open hand begins lightly at the chin with palm inward and arcs gracefully forward and slightly down along a luminous golden curve.",
+        "tier": "starter",
+        "gloss": "THANK YOU",
+        "category": "Greetings",
+        "handedness": "1-hand",
+        "handshape": "FLAT_OPEN",
+        "location": "Chin -> forward & down",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s002.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s002/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s003",
+      "item_id": "s003",
+      "gloss": "I LOVE YOU",
+      "title": "I LOVE YOU — Raised ILY Emblem",
+      "category": "Connection",
+      "handedness": "1-hand",
+      "handshape": "ILY",
+      "location": "Chest -> upper shoulder outward",
+      "motion_arc": "rise_out",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s003.svg",
+      "detail": {
+        "summary": "Iconic ILY handshape (thumb, index, and pinky extended; middle and ring folded cleanly) rises smoothly from neutral chest height into a poised outward presentation arc.",
+        "tier": "starter",
+        "gloss": "I LOVE YOU",
+        "category": "Connection",
+        "handedness": "1-hand",
+        "handshape": "ILY",
+        "location": "Chest -> upper shoulder outward",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s003.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s003/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s004",
+      "item_id": "s004",
+      "gloss": "FRIEND",
+      "title": "FRIEND — Interlocking Hooked Fingers",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "HOOK_X",
+      "location": "Center chest",
+      "motion_arc": "interlock_flip",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s004.svg",
+      "detail": {
+        "summary": "Dominant and non-dominant hooked index fingers interlock cleanly at chest height, separate briefly, and reverse orientation along interwoven golden and cyan trails.",
+        "tier": "starter",
+        "gloss": "FRIEND",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "HOOK_X",
+        "location": "Center chest",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s004.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s004/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s005",
+      "item_id": "s005",
+      "gloss": "WATER",
+      "title": "WATER — W-Hand Double Chin Tap",
+      "category": "Everyday",
+      "handedness": "1-hand",
+      "handshape": "W_THREE",
+      "location": "Chin",
+      "motion_arc": "double_tap",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s005.svg",
+      "detail": {
+        "summary": "Crisp three-finger W-handshape (index, middle, ring extended and splayed) brings the index edge cleanly to the chin for two rhythmic taps along a compact golden pulse arc.",
+        "tier": "starter",
+        "gloss": "WATER",
+        "category": "Everyday",
+        "handedness": "1-hand",
+        "handshape": "W_THREE",
+        "location": "Chin",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s005.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s005/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s006",
+      "item_id": "s006",
+      "gloss": "LEARN",
+      "title": "LEARN — Lift From Palm to Forehead",
+      "category": "Learning",
+      "handedness": "2-hand",
+      "handshape": "FLAT_OPEN -> PINCH_O",
+      "location": "Left palm -> forehead",
+      "motion_arc": "lift_to_brow",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s006.svg",
+      "detail": {
+        "summary": "Dominant hand gathers knowledge from the upturned non-dominant open palm, closing into a pinched-O as it rises cleanly to the forehead along a soaring golden arc.",
+        "tier": "starter",
+        "gloss": "LEARN",
+        "category": "Learning",
+        "handedness": "2-hand",
+        "handshape": "FLAT_OPEN -> PINCH_O",
+        "location": "Left palm -> forehead",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s006.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s006/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s007",
+      "item_id": "s007",
+      "gloss": "WELCOME",
+      "title": "WELCOME — Sweeping Inward Gesture",
+      "category": "Greetings",
+      "handedness": "1-hand",
+      "handshape": "FLAT_OPEN",
+      "location": "Front space -> torso",
+      "motion_arc": "sweep_in",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s007.svg",
+      "detail": {
+        "summary": "Open dominant palm extends hospitably forward with palm upward and sweeps gracefully inward toward the waist in a broad golden invitation arc.",
+        "tier": "starter",
+        "gloss": "WELCOME",
+        "category": "Greetings",
+        "handedness": "1-hand",
+        "handshape": "FLAT_OPEN",
+        "location": "Front space -> torso",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s007.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s007/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s008",
+      "item_id": "s008",
+      "gloss": "PEACE",
+      "title": "PEACE — Palm Twist & Outward Glide",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "FLAT_OPEN",
+      "location": "Chest -> symmetrical sides",
+      "motion_arc": "sym_out",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s008.svg",
+      "detail": {
+        "summary": "Both flat open palms meet softly at chest center, pivot smoothly in opposition, then glide downward and outward symmetrically along mirrored golden and cyan ribbons.",
+        "tier": "standard",
+        "gloss": "PEACE",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "FLAT_OPEN",
+        "location": "Chest -> symmetrical sides",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s008.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s008/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s009",
+      "item_id": "s009",
+      "gloss": "CREATE",
+      "title": "CREATE — Alternating Stacked Fists",
+      "category": "Craft",
+      "handedness": "2-hand",
+      "handshape": "FIST_S",
+      "location": "Center chest",
+      "motion_arc": "twist_stack",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s009.svg",
+      "detail": {
+        "summary": "Dominant S-fist stacks atop the non-dominant S-fist at chest level, twisting sharply in opposing arcs twice to sculpt form from raw motion.",
+        "tier": "standard",
+        "gloss": "CREATE",
+        "category": "Craft",
+        "handedness": "2-hand",
+        "handshape": "FIST_S",
+        "location": "Center chest",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s009.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s009/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s010",
+      "item_id": "s010",
+      "gloss": "FUTURE",
+      "title": "FUTURE — Forward Cheek Horizon Arc",
+      "category": "Time",
+      "handedness": "1-hand",
+      "handshape": "FLAT_B",
+      "location": "Right cheek -> forward horizon",
+      "motion_arc": "forward_arc",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s010.svg",
+      "detail": {
+        "summary": "Dominant flat-B hand poised edge-forward beside the right cheek sweeps decisively forward in an elevated golden horizon arc representing time ahead.",
+        "tier": "starter",
+        "gloss": "FUTURE",
+        "category": "Time",
+        "handedness": "1-hand",
+        "handshape": "FLAT_B",
+        "location": "Right cheek -> forward horizon",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s010.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s010/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s011",
+      "item_id": "s011",
+      "gloss": "FAMILY",
+      "title": "FAMILY — Twin F-Hand Circle",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "F_OK",
+      "location": "Chest -> forward circle",
+      "motion_arc": "dual_circle",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s011.svg",
+      "detail": {
+        "summary": "Both F-handshapes touch at thumbs and index tips in front of the sternum, then sweep outward in symmetrical semicircular arcs to reunite pinky-to-pinky ahead.",
+        "tier": "standard",
+        "gloss": "FAMILY",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "F_OK",
+        "location": "Chest -> forward circle",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s011.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s011/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s012",
+      "item_id": "s012",
+      "gloss": "HELP",
+      "title": "HELP — Uplifted Palm & Thumbs-Up",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "THUMBS_UP + FLAT_OPEN",
+      "location": "Lower chest -> upper chest",
+      "motion_arc": "dual_lift",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s012.svg",
+      "detail": {
+        "summary": "Dominant A/thumbs-up fist seats cleanly on the upturned non-dominant flat palm as both arms lift steadily upward together along twin rising golden and cyan arcs.",
+        "tier": "starter",
+        "gloss": "HELP",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "THUMBS_UP + FLAT_OPEN",
+        "location": "Lower chest -> upper chest",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s012.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s012/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s013",
+      "item_id": "s013",
+      "gloss": "TIME",
+      "title": "TIME — Double Tap on Wrist",
+      "category": "Time",
+      "handedness": "2-hand",
+      "handshape": "POINT_INDEX",
+      "location": "Non-dominant wrist",
+      "motion_arc": "double_tap",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s013.svg",
+      "detail": {
+        "summary": "Non-dominant forearm rests cleanly across the lower chest while the dominant index finger taps the dorsal bronze wrist cuff twice in a sharp golden pulse.",
+        "tier": "starter",
+        "gloss": "TIME",
+        "category": "Time",
+        "handedness": "2-hand",
+        "handshape": "POINT_INDEX",
+        "location": "Non-dominant wrist",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s013.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s013/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s014",
+      "item_id": "s014",
+      "gloss": "MUSIC",
+      "title": "MUSIC — Conducting Across Forearm",
+      "category": "Craft",
+      "handedness": "2-hand",
+      "handshape": "FLAT_OPEN",
+      "location": "Across left forearm",
+      "motion_arc": "wave_conduct",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s014.svg",
+      "detail": {
+        "summary": "Non-dominant forearm anchors horizontally in front of the torso while the dominant open hand glides rhythmically back and forth above it in a sinuous golden wave.",
+        "tier": "standard",
+        "gloss": "MUSIC",
+        "category": "Craft",
+        "handedness": "2-hand",
+        "handshape": "FLAT_OPEN",
+        "location": "Across left forearm",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s014.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s014/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s015",
+      "item_id": "s015",
+      "gloss": "LIGHT",
+      "title": "LIGHT — Overhead Radiant Bloom",
+      "category": "Nature",
+      "handedness": "1-hand",
+      "handshape": "PINCH_O -> SPREAD_5",
+      "location": "Above shoulder -> bloom",
+      "motion_arc": "bloom_up",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s015.svg",
+      "detail": {
+        "summary": "Dominant pinched-O hand rises to head level and opens crisply into a radiant spread-5 handshape, casting an upward golden burst arc.",
+        "tier": "starter",
+        "gloss": "LIGHT",
+        "category": "Nature",
+        "handedness": "1-hand",
+        "handshape": "PINCH_O -> SPREAD_5",
+        "location": "Above shoulder -> bloom",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s015.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s015/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s016",
+      "item_id": "s016",
+      "gloss": "WORLD",
+      "title": "WORLD — Orbiting W-Hand Globe",
+      "category": "Nature",
+      "handedness": "2-hand",
+      "handshape": "W_THREE",
+      "location": "Center chest orbit",
+      "motion_arc": "orbit_ring",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s016.svg",
+      "detail": {
+        "summary": "Dominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.",
+        "tier": "standard",
+        "gloss": "WORLD",
+        "category": "Nature",
+        "handedness": "2-hand",
+        "handshape": "W_THREE",
+        "location": "Center chest orbit",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s016.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s017",
+      "item_id": "s017",
+      "gloss": "PLEASE",
+      "title": "PLEASE — Circular Chest Glide",
+      "category": "Greetings",
+      "handedness": "1-hand",
+      "handshape": "FLAT_OPEN",
+      "location": "Center chest",
+      "motion_arc": "chest_circle",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s017.svg",
+      "detail": {
+        "summary": "Open dominant flat hand rests lightly over the sternum and traces a serene, unhurried circular orbit along a closed golden ring.",
+        "tier": "starter",
+        "gloss": "PLEASE",
+        "category": "Greetings",
+        "handedness": "1-hand",
+        "handshape": "FLAT_OPEN",
+        "location": "Center chest",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s017.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s017/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s018",
+      "item_id": "s018",
+      "gloss": "YES",
+      "title": "YES — Decisive Wrist Nod",
+      "category": "Everyday",
+      "handedness": "1-hand",
+      "handshape": "FIST_S",
+      "location": "Right shoulder front",
+      "motion_arc": "double_tap",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s018.svg",
+      "detail": {
+        "summary": "Dominant S-fist held cleanly at shoulder height flexes forward and back twice from the bronze wrist joint, echoed by a subtle affirmative head nod.",
+        "tier": "starter",
+        "gloss": "YES",
+        "category": "Everyday",
+        "handedness": "1-hand",
+        "handshape": "FIST_S",
+        "location": "Right shoulder front",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s018.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s018/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s019",
+      "item_id": "s019",
+      "gloss": "NO",
+      "title": "NO — Crisp Two-Finger Snap",
+      "category": "Everyday",
+      "handedness": "1-hand",
+      "handshape": "V_PEACE -> PINCH_O",
+      "location": "Right shoulder front",
+      "motion_arc": "double_tap",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s019.svg",
+      "detail": {
+        "summary": "Extended index and middle fingers close sharply onto the opposing thumb twice in front of the right shoulder with a subtle negating head turn.",
+        "tier": "starter",
+        "gloss": "NO",
+        "category": "Everyday",
+        "handedness": "1-hand",
+        "handshape": "V_PEACE -> PINCH_O",
+        "location": "Right shoulder front",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s019.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s019/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s020",
+      "item_id": "s020",
+      "gloss": "HOME",
+      "title": "HOME — Mouth to Cheek Arc",
+      "category": "Everyday",
+      "handedness": "1-hand",
+      "handshape": "PINCH_O",
+      "location": "Mouth -> upper cheek",
+      "motion_arc": "salute_out",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s020.svg",
+      "detail": {
+        "summary": "Compact pinched-O fingertips touch lightly near the chin/mouth then hop cleanly in a graceful curved golden arc to the upper cheek.",
+        "tier": "starter",
+        "gloss": "HOME",
+        "category": "Everyday",
+        "handedness": "1-hand",
+        "handshape": "PINCH_O",
+        "location": "Mouth -> upper cheek",
+        "effort": {
+          "minutes": 20,
+          "model": "standard",
+          "why": "Single- or clean two-hand ASL sign on the shared alabaster 22-DOF rig with baked PBR textures and golden/cyan motion trail."
+        },
+        "preview": "thumbs/slot-s020.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s020/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s021",
+      "item_id": "s021",
+      "gloss": "DREAM",
+      "title": "DREAM — Rising Undulating Index",
+      "category": "Learning",
+      "handedness": "1-hand",
+      "handshape": "POINT_INDEX -> HOOK_X",
+      "location": "Forehead -> upward wave",
+      "motion_arc": "wave_up",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s021.svg",
+      "detail": {
+        "summary": "Dominant index finger starts at the forehead and floats upward and outward in an undulating golden ribbon while smoothly curling and uncurling into a hook.",
+        "tier": "standard",
+        "gloss": "DREAM",
+        "category": "Learning",
+        "handedness": "1-hand",
+        "handshape": "POINT_INDEX -> HOOK_X",
+        "location": "Forehead -> upward wave",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s021.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s021/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s022",
+      "item_id": "s022",
+      "gloss": "HOPE",
+      "title": "HOPE — Synchronized Double Wave",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "FLAT_OPEN -> BENT_B",
+      "location": "Temple + forward space",
+      "motion_arc": "dual_lift",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s022.svg",
+      "detail": {
+        "summary": "Dominant flat hand poised by the temple and non-dominant flat hand held out front synchronously bend forward into bent-B palms along twin golden and cyan arcs.",
+        "tier": "standard",
+        "gloss": "HOPE",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "FLAT_OPEN -> BENT_B",
+        "location": "Temple + forward space",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s022.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s022/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s023",
+      "item_id": "s023",
+      "gloss": "TOGETHER",
+      "title": "TOGETHER — Twin Fists Forward Orbit",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "FIST_A",
+      "location": "Center chest horizontal circle",
+      "motion_arc": "dual_circle",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s023.svg",
+      "detail": {
+        "summary": "Joined A-fists meet thumbs-together at the sternum and glide smoothly around a shared horizontal circular trajectory traced by parallel golden and cyan ribbons.",
+        "tier": "standard",
+        "gloss": "TOGETHER",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "FIST_A",
+        "location": "Center chest horizontal circle",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s023.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s023/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s024",
+      "item_id": "s024",
+      "gloss": "STORY",
+      "title": "STORY — Unspooling Twin Threads",
+      "category": "Learning",
+      "handedness": "2-hand",
+      "handshape": "F_OK",
+      "location": "Chest -> alternating pull",
+      "motion_arc": "sym_out",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s024.svg",
+      "detail": {
+        "summary": "Both F-hands meet at chest center and draw outward in rhythmic alternating arcs as though weaving and unspooling a shared narrative thread.",
+        "tier": "standard",
+        "gloss": "STORY",
+        "category": "Learning",
+        "handedness": "2-hand",
+        "handshape": "F_OK",
+        "location": "Chest -> alternating pull",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s024.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s024/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s025",
+      "item_id": "s025",
+      "gloss": "BRIDGE",
+      "title": "BRIDGE — V-Piers Under Forearm Span",
+      "category": "Craft",
+      "handedness": "2-hand",
+      "handshape": "V_PEACE + FLAT_B",
+      "location": "Under left forearm",
+      "motion_arc": "wave_conduct",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s025.svg",
+      "detail": {
+        "summary": "Non-dominant horizontal forearm establishes a crisp architectural span while the dominant V-hand arches beneath it at two points to articulate bridge piers.",
+        "tier": "standard",
+        "gloss": "BRIDGE",
+        "category": "Craft",
+        "handedness": "2-hand",
+        "handshape": "V_PEACE + FLAT_B",
+        "location": "Under left forearm",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s025.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s025/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s026",
+      "item_id": "s026",
+      "gloss": "TREE",
+      "title": "TREE — Canopy Turning on Trunk",
+      "category": "Nature",
+      "handedness": "2-hand",
+      "handshape": "SPREAD_5",
+      "location": "Right elbow atop left hand",
+      "motion_arc": "bloom_up",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s026.svg",
+      "detail": {
+        "summary": "Dominant elbow perches cleanly atop the horizontal non-dominant hand while the upright forearm and spread-5 alabaster canopy pivot smoothly side to side.",
+        "tier": "standard",
+        "gloss": "TREE",
+        "category": "Nature",
+        "handedness": "2-hand",
+        "handshape": "SPREAD_5",
+        "location": "Right elbow atop left hand",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s026.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s026/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s027",
+      "item_id": "s027",
+      "gloss": "OCEAN",
+      "title": "OCEAN — Water Sign into Rolling Waves",
+      "category": "Nature",
+      "handedness": "2-hand",
+      "handshape": "W_THREE -> SPREAD_5",
+      "location": "Chin -> twin forward wave crests",
+      "motion_arc": "dual_wave",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s027.svg",
+      "detail": {
+        "summary": "Compound showcase sign: dominant W-hand taps the chin for water, then transitions seamlessly into both spread-5 hands rolling forward across twin luminous wave arcs.",
+        "tier": "showcase",
+        "gloss": "OCEAN",
+        "category": "Nature",
+        "handedness": "2-hand",
+        "handshape": "W_THREE -> SPREAD_5",
+        "location": "Chin -> twin forward wave crests",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "why": "Multi-phase compound or sweeping symmetrical ASL sign with expressive wrist/finger choreography and multi-arc luminous trails."
+        },
+        "preview": "thumbs/slot-s027.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s027/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s028",
+      "item_id": "s028",
+      "gloss": "STAR",
+      "title": "STAR — Twin Ascending Index Points",
+      "category": "Nature",
+      "handedness": "2-hand",
+      "handshape": "POINT_INDEX",
+      "location": "Upper visual field",
+      "motion_arc": "dual_lift",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s028.svg",
+      "detail": {
+        "summary": "Both index fingers angle skyward above shoulder height and glide briskly upward past one another in alternating luminous golden and cyan diagonal trails.",
+        "tier": "standard",
+        "gloss": "STAR",
+        "category": "Nature",
+        "handedness": "2-hand",
+        "handshape": "POINT_INDEX",
+        "location": "Upper visual field",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "why": "Coordinated two-hand kinematic ASL sign with precise 22-DOF finger transitions, subtle head/torso framing, and dual motion ribbons."
+        },
+        "preview": "thumbs/slot-s028.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s028/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s029",
+      "item_id": "s029",
+      "gloss": "CELEBRATE",
+      "title": "CELEBRATE — Twin Circling Loops Aloft",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "HOOK_X",
+      "location": "Above both shoulders",
+      "motion_arc": "dual_circle",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s029.svg",
+      "detail": {
+        "summary": "Joyful showcase sign: both hooked hands rise cleanly beside the temples and trace synchronized, expressive circular loops aloft with bold golden and cyan ribbons.",
+        "tier": "showcase",
+        "gloss": "CELEBRATE",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "HOOK_X",
+        "location": "Above both shoulders",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "why": "Multi-phase compound or sweeping symmetrical ASL sign with expressive wrist/finger choreography and multi-arc luminous trails."
+        },
+        "preview": "thumbs/slot-s029.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s029/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "s030",
+      "item_id": "s030",
+      "gloss": "COMMUNITY",
+      "title": "COMMUNITY — Circular Ring of Roofs",
+      "category": "Connection",
+      "handedness": "2-hand",
+      "handshape": "FLAT_B",
+      "location": "Horizontal arc in front of chest",
+      "motion_arc": "dual_circle",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "height_band": {
+        "min_m": 0.75,
+        "max_m": 2.2
+      },
+      "envelope": {
+        "min": [
+          -1.2,
+          -0.02,
+          -1.2
+        ],
+        "max": [
+          1.2,
+          2.2,
+          1.2
+        ]
+      },
+      "preview": "thumbs/slot-s030.svg",
+      "detail": {
+        "summary": "Showcase civic sign: angled flat-B hands touch fingertips like pitched roofs and step smoothly along a sweeping horizontal semicircle tracing a neighborhood gathering.",
+        "tier": "showcase",
+        "gloss": "COMMUNITY",
+        "category": "Connection",
+        "handedness": "2-hand",
+        "handshape": "FLAT_B",
+        "location": "Horizontal arc in front of chest",
+        "effort": {
+          "minutes": 50,
+          "model": "heavy",
+          "why": "Multi-phase compound or sweeping symmetrical ASL sign with expressive wrist/finger choreography and multi-arc luminous trails."
+        },
+        "preview": "thumbs/slot-s030.svg",
+        "needs": [
+          "Animated Blender glTF 2.0 bundle at parts/s030/part.gltf + part.json (<= 2 MiB)",
+          "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
+          "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    }
+  ]
+}

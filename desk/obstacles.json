@@ -1,0 +1,5 @@
+{
+  "coordinate_frame": "studio-local-metres-yup",
+  "note": "Each animated ASL sign is sculpted in Blender (Z-up, exported as glTF 2.0 Y-up) centered on X = 0, Z = 0, with the chamfered dark-slate pedestal grounded on Y = 0.0 m (Blender Z = 0.0 m) inside X [-1.2, 1.2] m, Z [-1.2, 1.2] m, height <= 2.2 m. Keyframes span frames 1..60 (2.5s @ 24fps) with frame 30 set to the peak expressive apex pose.",
+  "obstacles": []
+}
