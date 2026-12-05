@@ -3,7 +3,115 @@
 // Motion Trails toggle, 4 camera presets, sequential Phrase Queue callbacks, and an interactive
 // alabaster + luminous arc preview when inspecting open sign slots.
 import * as THREE from '../vendor/three.mjs';
-import { loadAnimatedSignModel } from './gltf-loader.js';
+import {
+  isMobileDevice,
+  loadAnimatedSignModel,
+  MAX_ANISOTROPY_MOBILE,
+  MAX_TEXTURE_DIM_DESKTOP,
+  MAX_TEXTURE_DIM_MOBILE,
+} from './gltf-loader.js';
+
+export const WEBGL_BUDGETS = Object.freeze({
+  mobile: Object.freeze({
+    maxPixelRatio: 1.5,
+    maxAnisotropy: MAX_ANISOTROPY_MOBILE,
+    shadowMapSize: 1024,
+    maxTextureDim: MAX_TEXTURE_DIM_MOBILE,
+  }),
+  desktop: Object.freeze({
+    maxPixelRatio: 2,
+    maxAnisotropy: 4,
+    shadowMapSize: 2048,
+    maxTextureDim: MAX_TEXTURE_DIM_DESKTOP,
+  }),
+});
+
+export function getWebGLBudget(mobile = isMobileDevice()) {
+  return mobile ? WEBGL_BUDGETS.mobile : WEBGL_BUDGETS.desktop;
+}
+
+export function disposeAnimationMixer(mixer, root, clips = []) {
+  if (!mixer) return;
+  mixer.stopAllAction();
+  for (const clip of clips) {
+    if (!clip) continue;
+    if (root && typeof mixer.uncacheAction === 'function') {
+      mixer.uncacheAction(clip, root);
+    }
+    if (typeof mixer.uncacheClip === 'function') {
+      mixer.uncacheClip(clip);
+    }
+  }
+  if (root && typeof mixer.uncacheRoot === 'function') {
+    mixer.uncacheRoot(root);
+  }
+}
+
+export function disposeObject3D(root, { ignoreTextures = null } = {}) {
+  const counts = { geometries: 0, materials: 0, textures: 0, skeletons: 0 };
+  if (!root || typeof root.traverse !== 'function') return counts;
+
+  const disposedGeometries = new Set();
+  const disposedMaterials = new Set();
+  const disposedTextures = new Set();
+  const disposedSkeletons = new Set();
+
+  root.traverse((obj) => {
+    if (obj.geometry && typeof obj.geometry.dispose === 'function' && !disposedGeometries.has(obj.geometry)) {
+      disposedGeometries.add(obj.geometry);
+      obj.geometry.dispose();
+      counts.geometries += 1;
+    }
+    if (obj.skeleton && typeof obj.skeleton.dispose === 'function' && !disposedSkeletons.has(obj.skeleton)) {
+      disposedSkeletons.add(obj.skeleton);
+      obj.skeleton.dispose();
+      counts.skeletons += 1;
+    }
+    const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+    for (const mat of mats) {
+      if (!mat || disposedMaterials.has(mat)) continue;
+      disposedMaterials.add(mat);
+      for (const val of Object.values(mat)) {
+        if (
+          val &&
+          typeof val === 'object' &&
+          val.isTexture &&
+          typeof val.dispose === 'function' &&
+          !disposedTextures.has(val) &&
+          !(ignoreTextures && ignoreTextures.has(val))
+        ) {
+          disposedTextures.add(val);
+          val.dispose();
+          if (typeof val.source?.data?.close === 'function') {
+            try { val.source.data.close(); } catch { /* ignore closed ImageBitmap */ }
+          }
+          counts.textures += 1;
+        }
+      }
+      if (typeof mat.dispose === 'function') {
+        mat.dispose();
+        counts.materials += 1;
+      }
+    }
+  });
+
+  return counts;
+}
+
+export function applyTextureAnisotropy(root, maxAnisotropy) {
+  if (!root || typeof root.traverse !== 'function' || !Number.isFinite(maxAnisotropy) || maxAnisotropy < 1) return;
+  root.traverse((obj) => {
+    const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+    for (const mat of mats) {
+      if (!mat) continue;
+      for (const val of Object.values(mat)) {
+        if (val && typeof val === 'object' && val.isTexture) {
+          val.anisotropy = Math.min(val.anisotropy || 1, maxAnisotropy);
+        }
+      }
+    }
+  });
+}
 
 export const CAMERA_PRESETS = {
   front: {
@@ -70,6 +178,7 @@ function buildStudioEnvironment(renderer) {
   envScene.add(rimPanel);
 
   const rt = pmrem.fromScene(envScene, 0.04);
+  disposeObject3D(envScene);
   pmrem.dispose();
   return rt.texture;
 }
@@ -301,6 +410,9 @@ function buildOpenSlotSculptPreview(item) {
 }
 
 export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus } = {}) {
+  const mobile = isMobileDevice();
+  const budget = getWebGLBudget(mobile);
+
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b0f17);
   scene.fog = new THREE.Fog(0x0b0f17, 6.5, 14.0);
@@ -310,7 +422,11 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   const camera = new THREE.PerspectiveCamera(38, width / height, 0.05, 40);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const maxAnisotropy = Math.min(
+    budget.maxAnisotropy,
+    renderer.capabilities?.getMaxAnisotropy?.() || budget.maxAnisotropy,
+  );
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
   renderer.setSize(width, height);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -320,6 +436,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   container.appendChild(renderer.domElement);
 
   scene.environment = buildStudioEnvironment(renderer);
+  const protectedTextures = scene.environment ? new Set([scene.environment]) : null;
 
   // 3-point softbox lighting
   const hemi = new THREE.HemisphereLight(0xeef3ff, 0x1c2230, 0.65);
@@ -328,7 +445,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.2);
   keyLight.position.set(-2.2, 3.2, 2.6);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.mapSize.set(budget.shadowMapSize, budget.shadowMapSize);
   keyLight.shadow.camera.near = 0.5;
   keyLight.shadow.camera.far = 10;
   keyLight.shadow.camera.left = -1.6;
@@ -436,8 +553,9 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     camGoalPos.copy(camera.position);
   }, { passive: false });
 
-  // Active sign state
+  // Active sign state (never retain disposed signs so 30-sign phrase queues stay within iOS WebGL memory)
   let activeGroup = null;
+  let activeClips = [];
   let mixer = null;
   let actions = [];
   let previewMarkers = [];
@@ -448,8 +566,6 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   let showTrails = true;
   let loadSerial = 0;
   let isPhraseMode = false;
-
-  const modelCache = new Map();
 
   function applyTrailVisibility(root) {
     if (!root) return;
@@ -464,13 +580,15 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   function clearActiveModel() {
     if (mixer) {
-      mixer.stopAllAction();
+      disposeAnimationMixer(mixer, activeGroup, activeClips);
       mixer = null;
     }
     actions = [];
+    activeClips = [];
     previewMarkers = [];
     if (activeGroup) {
       scene.remove(activeGroup);
+      disposeObject3D(activeGroup, { ignoreTextures: protectedTextures });
       activeGroup = null;
     }
   }
@@ -498,21 +616,26 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     if (item.built && item.part?.gltfUrl) {
       onStatus?.(`Loading animated 3D sign ${item.gloss}…`);
       try {
-        let entry = modelCache.get(item.id);
-        if (!entry) {
-          entry = await loadAnimatedSignModel(item.part.gltfUrl);
-          modelCache.set(item.id, entry);
+        const entry = await loadAnimatedSignModel(item.part.gltfUrl, {
+          mobile,
+          maxAnisotropy,
+          maxTextureDim: budget.maxTextureDim,
+        });
+        if (token !== loadSerial) {
+          disposeObject3D(entry.root, { ignoreTextures: protectedTextures });
+          return;
         }
-        if (token !== loadSerial) return;
         const root = entry.root;
+        applyTextureAnisotropy(root, maxAnisotropy);
         activeGroup = root;
+        activeClips = Array.isArray(entry.animations) ? entry.animations : [];
         scene.add(root);
         applyTrailVisibility(root);
 
-        if (entry.animations.length > 0) {
+        if (activeClips.length > 0) {
           mixer = new THREE.AnimationMixer(root);
-          clipDuration = Math.max(...entry.animations.map((c) => c.duration || 2.5), 0.5);
-          actions = entry.animations.map((clip) => {
+          clipDuration = Math.max(...activeClips.map((c) => c.duration || 2.5), 0.5);
+          actions = activeClips.map((clip) => {
             const act = mixer.clipAction(clip);
             act.setLoop(phraseMode ? THREE.LoopOnce : THREE.LoopRepeat, phraseMode ? 1 : Infinity);
             act.clampWhenFinished = phraseMode;
@@ -525,11 +648,20 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
         }
         currentTime = 0;
         setTimeNormalized(0);
-        onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (${entry.animations.length} animation clip${entry.animations.length === 1 ? '' : 's'})`);
+        onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (${activeClips.length} animation clip${activeClips.length === 1 ? '' : 's'})`);
         return;
       } catch (err) {
         if (token !== loadSerial) return;
-        onStatus?.(`Preview fallback for ${item.gloss} (${err.message})`);
+        onStatus?.(`Skipped malformed sign ${item.gloss} (${err.message})`);
+        if (phraseMode) {
+          queueMicrotask(() => {
+            if (token === loadSerial && isPhraseMode) {
+              isPhraseMode = false;
+              onClipEnd?.();
+            }
+          });
+          return;
+        }
       }
     }
 
@@ -541,7 +673,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     currentTime = 0;
     scene.add(activeGroup);
     applyTrailVisibility(activeGroup);
-    setTimeNormalized(0.5);
+    setTimeNormalized(phraseMode ? 0 : 0.5);
     onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (open ticket kinematic preview)`);
   }
 
@@ -608,6 +740,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     const h = Math.max(container.clientHeight || 480, 320);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h);
   };
   window.addEventListener('resize', onResize);
@@ -632,6 +765,13 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     dispose() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
+      clearActiveModel();
+      scene.remove(stageGroup);
+      disposeObject3D(stageGroup, { ignoreTextures: protectedTextures });
+      if (scene.environment && typeof scene.environment.dispose === 'function') {
+        scene.environment.dispose();
+        scene.environment = null;
+      }
       renderer.dispose();
     },
   };
