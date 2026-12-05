@@ -55,6 +55,18 @@ a:hover { text-decoration: underline; }
   font-size: 0.9rem;
 }
 
+@media (max-width: 640px) {
+  .topbar {
+    position: static;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .nav-links {
+    gap: 8px 12px;
+    font-size: 0.82rem;
+  }
+}
+
 .hero {
   max-width: 1320px;
   margin: 0 auto;
@@ -219,8 +231,9 @@ a:hover { text-decoration: underline; }
 
 .scrubber-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
   background: #0f1521;
@@ -231,20 +244,24 @@ a:hover { text-decoration: underline; }
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
+  white-space: nowrap;
+  flex: none;
 }
 
 #timeline-scrubber {
   flex: 1;
+  min-width: 120px;
   accent-color: var(--gold);
   cursor: pointer;
 }
 
 .scrubber-readout {
-  min-width: 148px;
+  min-width: auto;
   text-align: right;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .phrase-panel {
