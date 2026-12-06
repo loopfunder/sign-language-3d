@@ -249,7 +249,7 @@ export function buildItemSpec(sign) {
       tolerance_m: 0.03,
       limits: {
         max_bytes: 2097152,
-        max_files: 2,
+        max_files: 3,
         min_triangles: 2500,
         max_triangles: 65000,
         min_materials: 3,

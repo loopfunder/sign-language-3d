@@ -21,8 +21,8 @@
       "item_id": "{item}",
       "kind": "bundle",
       "max_bytes": 2097152,
-      "max_files": 2,
-      "description": "One animated ASL sign bundle under parts/s001/ through parts/s030/ containing only part.gltf and part.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+      "max_files": 3,
+      "description": "One animated ASL sign bundle under parts/s001/ through parts/s030/ containing build.py, part.gltf, and part.json (up to 3 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
     }
   ],
   "sandbox": {
