@@ -66,14 +66,47 @@ test('glb-geometry allows glTF animations, skins, and KHR_materials_emissive_str
 });
 
 test('sign-part rejects oversized bundles and out-of-envelope geometry', () => {
+  const project = JSON.parse(readFileSync(join(ROOT, 'desk/project.json'), 'utf8'));
+  assert.equal(project.slots[0].max_files, 3);
+
   const oversize = verifyPartBundle({
     itemId: 's001',
     files: [
       { rel: 'part.gltf', text: '{}', bytes: 2 * 1024 * 1024 + 10 },
       { rel: 'part.json', text: '{}', bytes: 2 },
     ],
-    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 2 } },
+    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
   });
   assert.equal(oversize.accepted, false);
   assert.match(oversize.reason, /maximum allowed/);
+
+  const partDir = join(ROOT, 'parts/s001');
+  const gltfText = readFileSync(join(partDir, 'part.gltf'), 'utf8');
+  const metaText = readFileSync(join(partDir, 'part.json'), 'utf8');
+  const buildPyPath = join(partDir, 'build.py');
+  const buildPyText = existsSync(buildPyPath) ? readFileSync(buildPyPath, 'utf8') : 'def build():\n    pass\n';
+  const threeFileBundle = verifyPartBundle({
+    itemId: 's001',
+    files: [
+      { rel: 'build.py', text: buildPyText, bytes: Buffer.byteLength(buildPyText, 'utf8') },
+      { rel: 'part.gltf', text: gltfText, bytes: Buffer.byteLength(gltfText, 'utf8') },
+      { rel: 'part.json', text: metaText, bytes: Buffer.byteLength(metaText, 'utf8') },
+    ],
+    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
+  });
+  assert.equal(threeFileBundle.accepted, true, threeFileBundle.reason);
+  assert.equal(threeFileBundle.stats.file_count, 3);
+
+  const hugeBuildPy = 'x'.repeat(65537);
+  const badBuildPy = verifyPartBundle({
+    itemId: 's001',
+    files: [
+      { rel: 'build.py', text: hugeBuildPy, bytes: Buffer.byteLength(hugeBuildPy, 'utf8') },
+      { rel: 'part.gltf', text: gltfText, bytes: Buffer.byteLength(gltfText, 'utf8') },
+      { rel: 'part.json', text: metaText, bytes: Buffer.byteLength(metaText, 'utf8') },
+    ],
+    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
+  });
+  assert.equal(badBuildPy.accepted, false);
+  assert.match(badBuildPy.reason, /build\.py/);
 });
