@@ -1,0 +1,25 @@
+{
+  "items": {
+    "s001": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s002": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s003": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    }
+  },
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "sign-language-3d",
+  "source": "https://loopfunder.com/api/desk?action=board&project=sign-language-3d"
+}

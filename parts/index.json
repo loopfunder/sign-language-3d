@@ -4,10 +4,31 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
-    "built": 0,
-    "open": 30
+    "built": 3,
+    "open": 27
   },
-  "credits": [],
+  "credits": [
+    {
+      "handle": "~archive-builder",
+      "signs": [
+        {
+          "id": "s001",
+          "gloss": "HELLO",
+          "title": "HELLO — Temple Salute Greeting"
+        },
+        {
+          "id": "s002",
+          "gloss": "THANK YOU",
+          "title": "THANK YOU — Chin Forward Arc"
+        },
+        {
+          "id": "s003",
+          "gloss": "I LOVE YOU",
+          "title": "I LOVE YOU — Raised ILY Emblem"
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "s001",
@@ -21,8 +42,8 @@
       "motion_arc": "salute_out",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -40,7 +61,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s001.svg",
+      "preview": "shots/parts/s001.jpg",
       "detail": {
         "summary": "Dominant flat-B hand touches near the right temple and sweeps smoothly outward and slightly forward along a golden arc, accompanied by a gentle welcoming head tilt.",
         "tier": "starter",
@@ -61,8 +82,52 @@
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s001/part.gltf",
+        "metaUrl": "parts/s001/part.json",
+        "title": "HELLO — Temple Salute Greeting",
+        "note": "Dominant flat-B hand salutes cleanly from the right temple outward along a luminous golden arc with a serene subtle head nod.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "5418084c85f05f5673190a3143d18c5b51488b003413369b8a401e39551382c4",
+        "total_bytes": 818618
+      },
+      "geometry": {
+        "triangles": 22024,
+        "vertices": 11180,
+        "parts": 93,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.92,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7831,
+        "distinct_normals": 2126,
+        "total_bytes": 818618,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.6597306132316589,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3945577144622803,
+            0.46367570757865906
+          ],
+          "extent": [
+            1.004730612039566,
+            1.3945577144622803,
+            0.8086757063865662
+          ]
+        },
+        "fingerprint_hash": "abe4d31161e292d5aada9596cb7dc5285acd1113e0245b1ae6dfe8551cf87476"
+      }
     },
     {
       "id": "s002",
@@ -76,8 +141,8 @@
       "motion_arc": "chin_forward",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -95,7 +160,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s002.svg",
+      "preview": "shots/parts/s002.jpg",
       "detail": {
         "summary": "Dominant flat open hand begins lightly at the chin with palm inward and arcs gracefully forward and slightly down along a luminous golden curve.",
         "tier": "starter",
@@ -116,8 +181,52 @@
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s002/part.gltf",
+        "metaUrl": "parts/s002/part.json",
+        "title": "THANK YOU — Chin Forward Arc",
+        "note": "Dominant flat-open hand begins lightly at the chin with palm inward and arcs gracefully forward and downward along a luminous golden trajectory.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "4718141a88ecb471077c8650a104425b2e39a23d743b2ce0a950a3b2cb8bec82",
+        "total_bytes": 814968
+      },
+      "geometry": {
+        "triangles": 22024,
+        "vertices": 11180,
+        "parts": 93,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.92,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7838,
+        "distinct_normals": 2127,
+        "total_bytes": 814968,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.394000083208084,
+            0.7064722180366516
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.394000083208084,
+            1.0514722168445587
+          ]
+        },
+        "fingerprint_hash": "bc2a326cdb2532051829d444c3d8e61ea045c3fb8eb459f793a2ef3f4900fdf6"
+      }
     },
     {
       "id": "s003",
@@ -131,8 +240,8 @@
       "motion_arc": "rise_out",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -150,7 +259,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s003.svg",
+      "preview": "shots/parts/s003.jpg",
       "detail": {
         "summary": "Iconic ILY handshape (thumb, index, and pinky extended; middle and ring folded cleanly) rises smoothly from neutral chest height into a poised outward presentation arc.",
         "tier": "starter",
@@ -171,8 +280,52 @@
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s003/part.gltf",
+        "metaUrl": "parts/s003/part.json",
+        "title": "I LOVE YOU — Raised ILY Emblem",
+        "note": "Iconic ILY handshape with thumb, index, and pinky extended lifts cleanly from chest height outward with an expressive golden arc and gentle wrist sway.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "568693708b4dd6bd78edcb5b5ff397b977ae49214a586b1402609ca9b809eaa0",
+        "total_bytes": 804487
+      },
+      "geometry": {
+        "triangles": 21824,
+        "vertices": 11080,
+        "parts": 93,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.91,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7833,
+        "distinct_normals": 2120,
+        "total_bytes": 804487,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.5883162021636963,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.394000083208084,
+            0.38056994596673216
+          ],
+          "extent": [
+            0.9333162009716034,
+            1.394000083208084,
+            0.7255699447746393
+          ]
+        },
+        "fingerprint_hash": "527208da0a855abe973f4610a5b82805d268f0a69287e13a2216af73a8823ee6"
+      }
     },
     {
       "id": "s004",

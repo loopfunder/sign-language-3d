@@ -55,5 +55,5 @@
 
   <!-- Footer -->
   <text x="12" y="169" font-family="ui-monospace,monospace" font-size="7.4" fill="#9fb0c8">SIGN S003 · ASL ATLAS</text>
-  <text x="228" y="169" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="700" fill="#f5be4f">OPEN</text>
+  <text x="228" y="169" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="700" fill="#5eead4">BUILT</text>
 </svg>
