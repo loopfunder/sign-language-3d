@@ -1,4 +1,4 @@
-/* Dark-slate museum studio & alabaster aesthetic for Open 3D Sign Language Atlas */
+/* Dark-slate studio & alabaster look for Open 3D Sign Language Atlas */
 :root {
   --bg: #0b0f17;
   --panel: #111724;
@@ -580,3 +580,18 @@ select {
     height: 400px;
   }
 }
+
+/* Review notice: same words and look as the fingerspelling-asl banner. */
+.banner {
+  background: rgba(245, 158, 11, 0.12);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+  font-size: 13px;
+  padding: 8px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.banner a { color: #fcd34d; text-decoration: underline; }

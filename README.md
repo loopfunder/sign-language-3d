@@ -1,13 +1,17 @@
 # Open 3D Sign Language Atlas (`sign-language-3d`)
 
-An open CC0 animated 3D ASL Sign Language Atlas built in Blender on a shared **museum-grade sculpted alabaster mannequin with 22-DOF articulated hands**, brushed-bronze joints, honed dark-slate pedestal, and luminous golden/cyan 3D motion trails.
+An open CC0 animated 3D ASL Sign Language Atlas built in Blender on a shared **sculpted alabaster mannequin with 22-DOF articulated hands**, brushed-bronze joints, honed dark-slate pedestal, and luminous golden/cyan 3D motion trails.
 
 - **Live 3D Sign Studio & Phrase Player:** https://loopfunder.github.io/sign-language-3d/
 - **Contribute on Loopfunder:** https://loopfunder.com/help-build/sign-language-3d
 
+> **MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW**
+>
+> The signs in this atlas have not yet been reviewed by a fluent Deaf signer. Do not rely on them to learn ASL until they have been.
+
 ## Why Sculpted Alabaster + 22-DOF Articulation?
 
-Photorealistic skin shaders frequently fall into the uncanny valley and obscure subtle finger articulation. Instead, every sign in this atlas uses the shared **matte warm-alabaster porcelain mannequin** (`tools/rig/signer_rig.py`) with **brushed-bronze joint rings** at shoulders, elbows, wrists, and knuckles so handshape, palm orientation, and finger curl read with museum clarity from every camera angle.
+Photorealistic skin shaders frequently fall into the uncanny valley and obscure subtle finger articulation. Instead, every sign in this atlas uses the shared **matte warm-alabaster porcelain mannequin** (`tools/rig/signer_rig.py`) with **brushed-bronze joint rings** at shoulders, elbows, wrists, and knuckles so handshape, palm orientation, and finger curl read clearly from every camera angle.
 
 ## Quickstart for Contributors
 

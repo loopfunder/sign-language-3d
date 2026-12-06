@@ -1,6 +1,6 @@
 # Rung 3 Quality Floor (`sign-language-3d`)
 
-Every sign in the Open 3D Sign Language Atlas is held to a museum-sculptural standard:
+Every sign in the Open 3D Sign Language Atlas must meet this quality floor:
 
 1. **Zero Uncanny Valley:** Use matte warm-alabaster / bisque porcelain (`AlabasterPorcelain`) paired with subtle satin brushed-bronze joints (`BrushedBronzeJoint`) and a honed dark-slate pedestal (`SlatePedestal`) from `tools/rig/signer_rig.py`.
 2. **Anatomical 22-DOF Clarity:** Articulated proximal, intermediate, and distal phalanges plus an opposable thumb must clearly communicate the canonical ASL handshape (no melted mittens or intersecting fingers).
