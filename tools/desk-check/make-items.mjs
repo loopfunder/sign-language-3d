@@ -205,7 +205,7 @@ export function buildItemSpec(sign) {
     '',
     `Kinematics: Handedness ${sign.handedness} · Handshape ${sign.handshape} · Location ${sign.location}.`,
     `Use the shared sculpted alabaster mannequin & 22-DOF articulated hand rig in tools/rig/signer_rig.py (matte warm alabaster porcelain + brushed-bronze joints + honed dark-slate pedestal grounded at Blender Z = 0.0 m / glTF Y = 0.0 m). Animate smoothly over frames 1..60 (24 fps) with frame 30 set to the peak expressive apex pose, and include luminous gold (right hand) / cyan (left hand) 3D beveled motion trail arcs.`,
-    `Export embedded glTF 2.0 to parts/${sign.id}/part.gltf plus parts/${sign.id}/part.json (<= 2 MiB) or upload a Rung 2 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/${sign.id}`,
+    `Export embedded glTF 2.0 to parts/${sign.id}/part.gltf, parts/${sign.id}/part.json, and optional parts/${sign.id}/build.py (<= 8 MiB) or upload a Rung 2 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/${sign.id}`,
   ].join('\n');
 
   return {
@@ -227,7 +227,7 @@ export function buildItemSpec(sign) {
       effort: eff,
       preview: `thumbs/slot-${sign.id}.svg`,
       needs: [
-        `Animated Blender glTF 2.0 bundle at parts/${sign.id}/part.gltf + part.json (<= 2 MiB)`,
+        `Animated Blender glTF 2.0 bundle at parts/${sign.id}/part.gltf + part.json + optional build.py (<= 8 MiB)`,
         'Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures',
         'Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified',
       ],
@@ -248,7 +248,7 @@ export function buildItemSpec(sign) {
       ground_plane: { axis: 'y', value: 0.0, label: 'studio pedestal floor Y = 0.0 m' },
       tolerance_m: 0.03,
       limits: {
-        max_bytes: 2097152,
+        max_bytes: 8388608,
         max_files: 3,
         min_triangles: 2500,
         max_triangles: 65000,

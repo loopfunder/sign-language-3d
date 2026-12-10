@@ -72,10 +72,10 @@ test('sign-part rejects oversized bundles and out-of-envelope geometry', () => {
   const oversize = verifyPartBundle({
     itemId: 's001',
     files: [
-      { rel: 'part.gltf', text: '{}', bytes: 2 * 1024 * 1024 + 10 },
+      { rel: 'part.gltf', text: '{}', bytes: 8 * 1024 * 1024 + 10 },
       { rel: 'part.json', text: '{}', bytes: 2 },
     ],
-    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
+    spec: { tier: 'starter', limits: { max_bytes: 8388608, max_files: 3 } },
   });
   assert.equal(oversize.accepted, false);
   assert.match(oversize.reason, /maximum allowed/);
@@ -92,7 +92,7 @@ test('sign-part rejects oversized bundles and out-of-envelope geometry', () => {
       { rel: 'part.gltf', text: gltfText, bytes: Buffer.byteLength(gltfText, 'utf8') },
       { rel: 'part.json', text: metaText, bytes: Buffer.byteLength(metaText, 'utf8') },
     ],
-    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
+    spec: { tier: 'starter', limits: { max_bytes: 8388608, max_files: 3 } },
   });
   assert.equal(threeFileBundle.accepted, true, threeFileBundle.reason);
   assert.equal(threeFileBundle.stats.file_count, 3);
@@ -105,7 +105,7 @@ test('sign-part rejects oversized bundles and out-of-envelope geometry', () => {
       { rel: 'part.gltf', text: gltfText, bytes: Buffer.byteLength(gltfText, 'utf8') },
       { rel: 'part.json', text: metaText, bytes: Buffer.byteLength(metaText, 'utf8') },
     ],
-    spec: { tier: 'starter', limits: { max_bytes: 2097152, max_files: 3 } },
+    spec: { tier: 'starter', limits: { max_bytes: 8388608, max_files: 3 } },
   });
   assert.equal(badBuildPy.accepted, false);
   assert.match(badBuildPy.reason, /build\.py/);

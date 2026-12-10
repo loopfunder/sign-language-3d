@@ -1,6 +1,6 @@
 # Bundle Format Specification (`sign-language-3d`)
 
-Each accepted sign occupies one slot folder `parts/s001/` through `parts/s030/` containing **exactly 2 UTF-8 files** (`<= 2 MiB` combined):
+Each accepted sign occupies one slot folder `parts/s001/` through `parts/s030/` containing **up to 3 UTF-8 files** (`part.gltf`, `part.json`, and optional `build.py`, `<= 8 MiB` combined):
 
 1. `parts/sNNN/part.gltf` — Self-contained embedded glTF 2.0 JSON (all buffers and JPEG/PNG textures embedded as `data:` URIs; zero external URIs).
 2. `parts/sNNN/part.json` — Clean metadata JSON:
