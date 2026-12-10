@@ -2,7 +2,7 @@
 
 Every ASL sign slot (`s001` through `s030`) is a self-contained animated 3D glTF 2.0 bundle (`parts/sNNN/part.gltf` + `parts/sNNN/part.json`) verified on **Rung 3**:
 
-1. **Deterministic Sandbox Check (`desk-check`):** runs inside a digest-pinned, network-free Node 22 container verifying bundle size (`<= 2 MiB`), zero external URIs, studio envelope (`2.4m × 2.4m × 2.2m`), grounding on `Y = 0.0 m`, PBR materials & baked textures, and glTF animations.
+1. **Deterministic Sandbox Check (`desk-check`):** runs inside a digest-pinned, network-free Node 22 container verifying bundle size (`<= 8 MiB`), zero external URIs, studio envelope (`2.4m × 2.4m × 2.2m`), grounding on `Y = 0.0 m`, PBR materials & baked textures, and glTF animations.
 2. **Gauntlet Rubric (`gauntlet-rubric`):** scores geometry craft, baked PBR textures, luminous motion trails, and kinematic animation channels out of 100.
 3. **Modal L4 Cycles Visual Jury:** renders 4-view Cycles contact sheets at frame 30 (apex pose) and checks the sculpting, the ASL handshape, and clean lighting (median score `>= 0.70`).
 

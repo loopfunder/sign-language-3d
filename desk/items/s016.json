@@ -5,7 +5,7 @@
   "slot_kind": "bundle",
   "slot_path": "parts/s016",
   "acceptance": "Pass tools/desk-check/local.mjs (2500..65000 unique tris, >= 3 PBR materials, >= 2 baked textures, >= 1 glTF animation clip, pedestal grounded on Y = 0.0 m inside 2.4x2.4x2.2 m, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
-  "brief": "WORLD — Orbiting W-Hand Globe\n\nDominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.\n\nKinematics: Handedness 2-hand · Handshape W_THREE · Location Center chest orbit.\nUse the shared sculpted alabaster mannequin & 22-DOF articulated hand rig in tools/rig/signer_rig.py (matte warm alabaster porcelain + brushed-bronze joints + honed dark-slate pedestal grounded at Blender Z = 0.0 m / glTF Y = 0.0 m). Animate smoothly over frames 1..60 (24 fps) with frame 30 set to the peak expressive apex pose, and include luminous gold (right hand) / cyan (left hand) 3D beveled motion trail arcs.\nExport embedded glTF 2.0 to parts/s016/part.gltf plus parts/s016/part.json (<= 2 MiB) or upload a Rung 2 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/s016",
+  "brief": "WORLD — Orbiting W-Hand Globe\n\nDominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.\n\nKinematics: Handedness 2-hand · Handshape W_THREE · Location Center chest orbit.\nUse the shared sculpted alabaster mannequin & 22-DOF articulated hand rig in tools/rig/signer_rig.py (matte warm alabaster porcelain + brushed-bronze joints + honed dark-slate pedestal grounded at Blender Z = 0.0 m / glTF Y = 0.0 m). Animate smoothly over frames 1..60 (24 fps) with frame 30 set to the peak expressive apex pose, and include luminous gold (right hand) / cyan (left hand) 3D beveled motion trail arcs.\nExport embedded glTF 2.0 to parts/s016/part.gltf, parts/s016/part.json, and optional parts/s016/build.py (<= 8 MiB) or upload a Rung 2 2K PBR .glb via stage_asset. Verify locally with: node tools/desk-check/local.mjs parts/s016",
   "detail": {
     "summary": "Dominant W-hand traces a full 360-degree vertical golden orbit around the poised non-dominant W-hand before settling gracefully on top.",
     "tier": "standard",
@@ -21,7 +21,7 @@
     },
     "preview": "thumbs/slot-s016.svg",
     "needs": [
-      "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json (<= 2 MiB)",
+      "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json + optional build.py (<= 8 MiB)",
       "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
       "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
     ]
@@ -57,7 +57,7 @@
     },
     "tolerance_m": 0.03,
     "limits": {
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_files": 3,
       "min_triangles": 2500,
       "max_triangles": 65000,

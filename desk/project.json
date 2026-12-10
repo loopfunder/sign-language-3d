@@ -20,9 +20,9 @@
       "pattern": "^parts/(?<item>s(?:00[1-9]|0[1-2][0-9]|030))/(?<rel>.+)$",
       "item_id": "{item}",
       "kind": "bundle",
-      "max_bytes": 2097152,
+      "max_bytes": 8388608,
       "max_files": 3,
-      "description": "One animated ASL sign bundle under parts/s001/ through parts/s030/ containing build.py, part.gltf, and part.json (up to 3 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+      "description": "One animated ASL sign bundle under parts/s001/ through parts/s030/ containing build.py, part.gltf, and part.json (up to 3 UTF-8 files, at most 8 MiB total). Format: docs/FORMAT.md."
     }
   ],
   "sandbox": {

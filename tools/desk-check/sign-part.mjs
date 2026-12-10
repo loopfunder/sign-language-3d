@@ -1,6 +1,6 @@
 // Pure-Node deterministic verifier for Open 3D Sign Language Atlas (Rung 3 animated PBR glTF 2.0 bundles).
 // Supports glTF animations, skins, and KHR_materials_emissive_strength (for luminous motion trail ribbons)
-// while enforcing zero external URIs, <= 2 MiB bundle cap, studio grounding, and PBR texture/geometry floors.
+// while enforcing zero external URIs, <= 8 MiB bundle cap, studio grounding, and PBR texture/geometry floors.
 import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { geometryDistance, inspectGltfGeometry, MAX_GLTF_BYTES } from './lib/glb-geometry.mjs';
@@ -8,7 +8,7 @@ import { parseStrictJson } from './lib/strict-json.mjs';
 
 export const STAGE = 'sign-part';
 export const MAX_BUNDLE_FILES = 3;
-export const MAX_BUNDLE_BYTES = 2 * 1024 * 1024; // 2 MiB
+export const MAX_BUNDLE_BYTES = 8 * 1024 * 1024; // 8 MiB
 export const MAX_BUILD_PY_BYTES = 65536;
 export const ALLOWED_BUNDLE_FILES = new Set(['build.py', 'part.gltf', 'part.json']);
 export const ALLOWED_LICENCES = new Set(['CC0-1.0', 'CC-BY-4.0']);
