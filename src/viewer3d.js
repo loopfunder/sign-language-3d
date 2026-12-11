@@ -2,6 +2,7 @@
 // Supports native glTF 2.0 animations, speed control, frame-by-frame timeline scrubbing,
 // Motion Trails toggle, 4 camera presets, sequential Phrase Queue callbacks, and an interactive
 // alabaster + luminous arc preview when inspecting open sign slots.
+import { softbox } from './backdrop.js';
 import * as THREE from '../vendor/three.mjs';
 import {
   isMobileDevice,
@@ -116,13 +117,13 @@ export function applyTextureAnisotropy(root, maxAnisotropy) {
 export const CAMERA_PRESETS = {
   front: {
     label: 'Front Studio',
-    pos: [0.0, 1.06, 2.38],
-    target: [0.0, 0.88, 0.0],
+    pos: [0.0, 1.04, 2.56],
+    target: [0.0, 0.79, 0.0],
   },
   three_quarter: {
     label: '3/4 Orbit',
     pos: [1.34, 1.24, 1.96],
-    target: [0.0, 0.88, 0.0],
+    target: [0.0, 0.79, 0.0],
   },
   pov: {
     label: "Signer's POV",
@@ -314,7 +315,10 @@ function buildOpenSlotSculptPreview(item) {
     new THREE.Vector2(0.07, 1.05),
     new THREE.Vector2(0.05, 1.07),
   ];
+  alabasterMat.name = 'AlabasterPorcelain';
+  bronzeMat.name = 'BrushedBronzeJoint';
   const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 32), alabasterMat);
+  torso.name = 'Torso';
   torso.scale.set(1.0, 1.0, 0.64);
   torso.castShadow = true;
   torso.receiveShadow = true;
@@ -409,12 +413,56 @@ function buildOpenSlotSculptPreview(item) {
   return { root, animatedMarkers, duration: 2.5 };
 }
 
+// Keep the rig and its authored animation clips untouched. One clone per surface/role.
+const finishes = {
+  contrast: [0x173346, 0xffe5b9, 0xd99a5c],
+  jade: [0x0c5955, 0xbaf2df, 0xc58b49],
+  cobalt: [0x213269, 0xeff7ff, 0x98beda],
+};
+const overrides = new WeakMap();
+
+export function applyFinish(root, name) {
+  if (!root) return;
+  overrides.get(root)?.();
+  overrides.delete(root);
+  const colors = finishes[name];
+  if (!Array.isArray(colors)) return;
+  const originals = new Map();
+  const coatings = new Map();
+  root.traverse(mesh => {
+    const original = mesh.material;
+    if (!mesh.isMesh || !original?.isMeshStandardMaterial) return;
+    const part = [mesh.name, mesh.parent?.name, mesh.parent?.parent?.name, original.name].join(' ');
+    if (/trail|pedestal|marker|slate/i.test(part)) return;
+    const role = /bronze|joint|knuckle|collar/i.test(original.name) ? 2
+      : /head|nose|ear_|palm|thenar|phalanx/i.test(mesh.name) ? 1
+      : /torso|upperarm|upper_arm|forearm/i.test(part) ? 0
+      : /alabaster|mannequin|phalanx|palm/i.test(part) ? 1 : -1;
+    if (role < 0) return;
+    const key = original.uuid + role;
+    if (!coatings.has(key)) {
+      const mat = original.clone();
+      mat.color.setHex(colors[role]);
+      mat.map = null;
+      mat.roughness = role === 0 ? .69 : .36;
+      mat.metalness = role === 2 ? .64 : .06;
+      coatings.set(key, mat);
+    }
+    originals.set(mesh, original);
+    mesh.material = coatings.get(key);
+  });
+  overrides.set(root, () => {
+    for (const [mesh, mat] of originals) mesh.material = mat;
+    for (const mat of coatings.values()) mat.dispose();
+  });
+}
+
 export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus } = {}) {
   const mobile = isMobileDevice();
   const budget = getWebGLBudget(mobile);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b0f17);
+  scene.background = softbox(new THREE.Color(0x488897));
   scene.fog = new THREE.Fog(0x0b0f17, 6.5, 14.0);
 
   const width = Math.max(container.clientWidth || 640, 320);
@@ -432,7 +480,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   container.appendChild(renderer.domElement);
 
   scene.environment = buildStudioEnvironment(renderer);
@@ -465,9 +513,10 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   // Sleek dark-slate studio turntable stage
   const stageGroup = new THREE.Group();
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x111723, roughness: 0.52, metalness: 0.14 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x101c2a, roughness: 0.76, metalness: 0.03 });
   const floor = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 0.04, 64), floorMat);
   floor.position.y = -0.022;
+  floor.material.envMapIntensity = .28;
   floor.receiveShadow = true;
   stageGroup.add(floor);
 
@@ -555,6 +604,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   // Active sign state (never retain disposed signs so 30-sign phrase queues stay within iOS WebGL memory)
   let activeGroup = null;
+  let finish = 'contrast';
   let activeClips = [];
   let mixer = null;
   let actions = [];
@@ -587,6 +637,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     activeClips = [];
     previewMarkers = [];
     if (activeGroup) {
+      applyFinish(activeGroup, 'original');
       scene.remove(activeGroup);
       disposeObject3D(activeGroup, { ignoreTextures: protectedTextures });
       activeGroup = null;
@@ -628,6 +679,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
         const root = entry.root;
         applyTextureAnisotropy(root, maxAnisotropy);
         activeGroup = root;
+        applyFinish(root, finish);
         activeClips = Array.isArray(entry.animations) ? entry.animations : [];
         scene.add(root);
         applyTrailVisibility(root);
@@ -668,6 +720,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     // Open slot interactive alabaster + motion trail preview
     const preview = buildOpenSlotSculptPreview(item);
     activeGroup = preview.root;
+    applyFinish(activeGroup, finish);
     previewMarkers = preview.animatedMarkers;
     clipDuration = preview.duration;
     currentTime = 0;
@@ -684,12 +737,14 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     camGoalTarget.set(...preset.target);
   }
 
-  const clock = new THREE.Clock();
+  let lastFrame = performance.now();
   let rafId = 0;
 
   function animate() {
     rafId = requestAnimationFrame(animate);
-    const dt = Math.min(clock.getDelta(), 0.08);
+    const now = performance.now();
+    const dt = Math.min((now-lastFrame)*.001, .08);
+    lastFrame = now;
 
     // Smooth camera preset easing
     if (!userOrbiting) {
@@ -747,6 +802,10 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   return {
     loadSign,
+    setFinish(name) {
+      finish = name;
+      applyFinish(activeGroup, finish);
+    },
     setPlaying(next) {
       isPlaying = Boolean(next);
     },
@@ -766,6 +825,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
       clearActiveModel();
+      scene.background.dispose();
       scene.remove(stageGroup);
       disposeObject3D(stageGroup, { ignoreTextures: protectedTextures });
       if (scene.environment && typeof scene.environment.dispose === 'function') {

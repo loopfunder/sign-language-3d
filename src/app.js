@@ -334,6 +334,8 @@ async function boot() {
     studio.scrubTo(norm);
   });
 
+  document.getElementById('finish').addEventListener('change', e => studio.setFinish(e.target.value));
+
   trailsBtn.addEventListener('click', () => {
     trailsOn = !trailsOn;
     studio.setTrailsVisible(trailsOn);
