@@ -334,6 +334,7 @@ async function boot() {
     studio.scrubTo(norm);
   });
 
+  document.getElementById('studio-light').addEventListener('change',e=>studio.setBackdrop(e.target.value));
   document.getElementById('finish').addEventListener('change', e => studio.setFinish(e.target.value));
 
   trailsBtn.addEventListener('click', () => {

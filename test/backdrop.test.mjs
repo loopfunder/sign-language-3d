@@ -11,3 +11,20 @@ test('a softbox backdrop is brighter behind the subject and independent of viewp
   const [centre, edge] = stops.map((color) => new T.Color(color));
   assert.ok(centre.g > edge.g * 3 && centre.g < 0.25);
 });
+
+test('studio decoration is separate from the subject and fits the supplied footprint', async () => {
+  const { lightStage } = await import('../src/backdrop.js');
+  const platform = lightStage(1.4, new T.Color(0x56a3f7));
+  const bounds = new T.Box3().setFromObject(platform);
+  assert.ok(bounds.max.y < 0.002 && bounds.min.x <= -1.35 && bounds.max.x < 1.8);
+  assert.ok(platform.children.length < 9);
+});
+
+
+test('portrait phones keep the full horizontal signing area visible', async () => {
+  const { studioFov } = await import('../src/backdrop.js');
+  assert.equal(studioFov(16 / 9), 38);
+  for(const aspect of [.6,.75,.85]){
+    assert.ok(Math.tan(studioFov(aspect) * Math.PI / 360) * aspect >= .34);
+  }
+});

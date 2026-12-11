@@ -2,7 +2,7 @@
 // Supports native glTF 2.0 animations, speed control, frame-by-frame timeline scrubbing,
 // Motion Trails toggle, 4 camera presets, sequential Phrase Queue callbacks, and an interactive
 // alabaster + luminous arc preview when inspecting open sign slots.
-import { softbox } from './backdrop.js';
+import { lightStage, softbox, studioFov } from './backdrop.js';
 import * as THREE from '../vendor/three.mjs';
 import {
   isMobileDevice,
@@ -416,6 +416,7 @@ function buildOpenSlotSculptPreview(item) {
 // Keep the rig and its authored animation clips untouched. One clone per surface/role.
 const finishes = {
   contrast: [0x173346, 0xffe5b9, 0xd99a5c],
+  merlot: [0x521d39, 0xffefdc, 0xc98962],
   jade: [0x0c5955, 0xbaf2df, 0xc58b49],
   cobalt: [0x213269, 0xeff7ff, 0x98beda],
 };
@@ -444,7 +445,9 @@ export function applyFinish(root, name) {
       const mat = original.clone();
       mat.color.setHex(colors[role]);
       mat.map = null;
-      mat.roughness = role === 0 ? .69 : .36;
+      mat.roughness = role === 0 ? .68 : .39;
+      // Keep fine texture on the jacket but take the leather grain off the face and hands.
+      if (role===1) { mat.normalMap=null; mat.roughnessMap=null; mat.metalnessMap=null; }
       mat.metalness = role === 2 ? .64 : .06;
       coatings.set(key, mat);
     }
@@ -467,7 +470,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   const width = Math.max(container.clientWidth || 640, 320);
   const height = Math.max(container.clientHeight || 480, 320);
-  const camera = new THREE.PerspectiveCamera(38, width / height, 0.05, 40);
+  const camera = new THREE.PerspectiveCamera(studioFov(width / height), width / height, 0.05, 40);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   const maxAnisotropy = Math.min(
@@ -535,6 +538,9 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   innerRing.rotation.x = -Math.PI / 2;
   innerRing.position.y = 0.0015;
   stageGroup.add(innerRing);
+  const dial=lightStage(.57,new THREE.Color(0xf8ce84));
+  dial.position.y=.003;
+  stageGroup.add(dial);
   scene.add(stageGroup);
 
   // Orbit state with smooth camera preset interpolation
@@ -794,6 +800,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     const w = Math.max(container.clientWidth || 640, 320);
     const h = Math.max(container.clientHeight || 480, 320);
     camera.aspect = w / h;
+    camera.fov = studioFov(camera.aspect);
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h);
@@ -802,6 +809,14 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
 
   return {
     loadSign,
+    setBackdrop(style) {
+      const tint=new THREE.Color(style==='teal'?0x20c1a7:0x6296d5);
+      scene.background.dispose();
+      scene.background=softbox(tint,style==='quiet');
+      dial.visible=style!=='quiet';
+      outerRing.visible=innerRing.visible=dial.visible;
+      rimLight.color.setHex(style==='teal'?0x89ffe2:0xf6c978);
+    },
     setFinish(name) {
       finish = name;
       applyFinish(activeGroup, finish);
