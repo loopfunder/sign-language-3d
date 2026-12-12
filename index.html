@@ -6,19 +6,20 @@
   <title>Open 3D Sign Language Atlas</title>
   <link rel="stylesheet" href="./src/desk-kit.css">
   <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./shots/studio/theme.css">
 </head>
 <body>
   <div class="banner" role="note">
-    <span><strong>MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW</strong> · Open 3D Sign Language Atlas</span>
+    <span><strong>MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW</strong></span>
     <span><a href="https://loopfunder.com/help-build/sign-language-3d">Help build on Loopfunder ↗</a></span>
   </div>
   <header class="topbar">
     <div class="brand">Open 3D Sign Language Atlas</div>
     <nav class="nav-links">
-      <a href="#studio">3D Sign Studio</a>
-      <a href="#dictionary">All 30 Signs</a>
+      <a href="#studio">Studio</a>
+      <a href="#dictionary">Dictionary</a>
       <a href="#credits">Credits</a>
-      <a href="https://loopfunder.com/help-build/sign-language-3d" target="_blank" rel="noopener">Contribute on Loopfunder</a>
+      <a href="https://loopfunder.com/help-build/sign-language-3d" target="_blank" rel="noopener">Contribute</a>
       <a href="./docs/FORMAT.md">Rig &amp; Format</a>
       <a href="./docs/QUALITY.md">Quality Floor</a>
     </nav>
@@ -26,13 +27,14 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Open CC0 Animated 3D ASL Atlas · Rung 3</p>
-      <h1>American Sign Language <span>drafts in 3D</span></h1>
+      <p class="eyebrow">American Sign Language · CC0</p>
+      <h1>ASL drafts <span>in 3D</span></h1>
       <p>
         Pause the animated figure to inspect the hands. Switch between four camera angles or
         follow the gold and cyan motion trails. Please wait for a fluent Deaf signer to review
         these drafts before using them to learn ASL.
       </p>
+      <a class="open-studio" href="#studio">Open the studio <span aria-hidden="true">↓</span></a>
       <div id="atlas-stats" class="stats-pill">Loading 30-sign ASL atlas…</div>
     </div>
     <picture class="hero-media">
@@ -51,6 +53,7 @@
 
   <main id="studio" class="workspace">
     <section class="viewer-card">
+      <p class="review-note" role="note">MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW</p>
       <div class="toolbar">
         <div class="toolbar-group" role="group" aria-label="Playback">
           <button id="btn-play" class="btn btn-accent" type="button" aria-pressed="true">Pause</button>
@@ -121,7 +124,7 @@
     <div class="section-head">
       <h2>30-Sign ASL Dictionary</h2>
       <div class="filters">
-        <input id="sign-search" class="search-input" type="search" placeholder="Search gloss, handshape, category…">
+        <input id="sign-search" aria-label="Search signs" class="search-input" type="search" placeholder="Search gloss, handshape, category…">
         <select id="category-filter" aria-label="Filter by category">
           <option value="all">All categories</option>
         </select>
@@ -135,6 +138,7 @@
         </select>
       </div>
     </div>
+    <p class="review-note" role="note">MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW</p>
     <div id="sign-list" class="sign-grid"></div>
   </section>
 
