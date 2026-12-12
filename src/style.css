@@ -77,7 +77,8 @@ a:hover { text-decoration: underline; }
   align-items: center;
 }
 
-.eyebrow {
+.hero .eyebrow {
+  text-wrap: balance;
   margin: 0 0 8px;
   font-size: 0.78rem;
   letter-spacing: 0.12em;
@@ -87,10 +88,15 @@ a:hover { text-decoration: underline; }
 }
 
 .hero h1 {
+  text-wrap: balance;
   margin: 0 0 12px;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   line-height: 1.15;
   color: #f7f2ea;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 .hero p {
@@ -109,14 +115,49 @@ a:hover { text-decoration: underline; }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+.hero-media {
+  min-width: 0;
+}
+
 .hero-shot {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
   border-radius: 12px;
   border: 1px solid var(--border);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
   background: #0e131d;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 12px;
+    padding-top: 16px;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-size: clamp(1.35rem, 7vw, 1.75rem);
+  }
+  .hero p,
+  .hero h1 {
+    margin: 0;
+  }
+  .hero-media {
+    grid-row: 3;
+    width: min(100%, 380px);
+    justify-self: center;
+  }
+  .hero-shot {
+    aspect-ratio: 4 / 5;
+  }
 }
 
 /* Reserve the sticky navigation row for both anchor links and card selections. */

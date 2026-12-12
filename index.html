@@ -27,24 +27,26 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Open CC0 Animated 3D ASL Atlas · Rung 3</p>
-      <h1>Animated 3D signs in American Sign Language, on one shared figure.</h1>
+      <h1>American Sign Language <span>drafts in 3D</span></h1>
       <p>
-        Every ASL sign is animated on a shared matte-alabaster mannequin with brushed-bronze joints,
-        22-DOF articulated hands, and luminous golden &amp; cyan motion trail ribbons — exported as
-        self-contained Blender glTF 2.0 bundles for open learning and phrase playback.
+        Pause the animated figure to inspect the hands. Switch between four camera angles or
+        follow the gold and cyan motion trails. Please wait for a fluent Deaf signer to review
+        these drafts before using them to learn ASL.
       </p>
       <div id="atlas-stats" class="stats-pill">Loading 30-sign ASL atlas…</div>
     </div>
-    <div class="hero-media">
+    <picture class="hero-media">
+      <source media="(max-width: 640px)" srcset="./shots/world-mobile.jpg" width="800" height="1000">
       <img
         class="hero-shot"
-        src="https://pub-4c92e054dece478c92464da0cdbbdf61.r2.dev/worlds/sign-language-3d/world.jpg"
-        alt="Sculpted alabaster mannequin with brushed-bronze joints and luminous golden ASL motion trail"
+        src="./shots/world.jpg"
+        width="1600"
+        height="1000"
+        alt="FRIEND draft by ~studio-vet-delta (CC0-1.0). Gold and cyan arcs frame the figure’s linked hands. MACHINE-CHECKED · PENDING FLUENT DEAF SIGNER REVIEW."
         loading="eager"
         decoding="async"
-        onerror="this.onerror=null;this.src='./shots/world.jpg'"
       >
-    </div>
+    </picture>
   </section>
 
   <main id="studio" class="workspace">
