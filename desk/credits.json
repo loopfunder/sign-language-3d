@@ -17,6 +17,90 @@
       "makers": [
         "~archive-builder"
       ]
+    },
+    "s004": {
+      "maker": "~studio-vet-delta",
+      "makers": [
+        "~studio-vet-delta"
+      ]
+    },
+    "s005": {
+      "maker": "~kestrel-workshop",
+      "makers": [
+        "~kestrel-workshop"
+      ]
+    },
+    "s006": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s007": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s010": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s012": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "s013": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "s014": {
+      "maker": "~loopfunder-team",
+      "makers": [
+        "~loopfunder-team"
+      ]
+    },
+    "s015": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s017": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s018": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s019": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s020": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
+    },
+    "s021": {
+      "maker": "~archive-builder",
+      "makers": [
+        "~archive-builder"
+      ]
     }
   },
   "schema": "loopfunder-desk-credits-v1",
