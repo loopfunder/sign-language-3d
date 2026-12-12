@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "files": [
+    "tools/rig/signer_rig.py"
+  ]
+}
