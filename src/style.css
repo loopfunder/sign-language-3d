@@ -119,6 +119,14 @@ a:hover { text-decoration: underline; }
   background: #0e131d;
 }
 
+/* Reserve the sticky navigation row for both anchor links and card selections. */
+@media (min-width: 641px) {
+  :root { scroll-padding-top: 8rem; }
+}
+@media (min-width: 1150px) {
+  :root { scroll-padding-top: 3.5rem; }
+}
+
 .workspace {
   max-width: 1320px;
   margin: 0 auto;
@@ -203,30 +211,22 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 
-.stage-wrap {
-  position: relative;
+/* Keep status text below the canvas so a low fingertip cannot pass behind it. */
+#stage {
   width: 100%;
   height: 500px;
   background: #0b0f17;
 }
 
-#stage {
-  width: 100%;
-  height: 100%;
-}
+#stage canvas { display: block; }
 
 .studio-hud {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: rgba(11, 15, 23, 0.82);
-  border: 1px solid rgba(184, 139, 84, 0.4);
+  padding: 5px 14px;
+  border-top: 1px solid var(--border);
+  background: #0f1521;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
   color: var(--gold);
-  pointer-events: none;
 }
 
 .scrubber-bar {
@@ -576,7 +576,7 @@ select {
   .workspace {
     grid-template-columns: 1fr;
   }
-  .stage-wrap {
+  #stage {
     height: 400px;
   }
 }

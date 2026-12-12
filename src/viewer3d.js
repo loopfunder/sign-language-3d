@@ -117,18 +117,18 @@ export function applyTextureAnisotropy(root, maxAnisotropy) {
 export const CAMERA_PRESETS = {
   front: {
     label: 'Front Studio',
-    pos: [0.0, 1.04, 2.56],
-    target: [0.0, 0.79, 0.0],
+    pos: [0.0, 1.06, 2.76],
+    target: [0.0, 0.82, 0.0],
   },
   three_quarter: {
     label: '3/4 Orbit',
-    pos: [1.34, 1.24, 1.96],
-    target: [0.0, 0.79, 0.0],
+    pos: [1.48, 1.27, 2.22],
+    target: [0.0, 0.82, 0.0],
   },
   pov: {
     label: "Signer's POV",
-    pos: [0.0, 1.38, -0.82],
-    target: [0.0, 1.02, 0.85],
+    pos: [-1.18, 1.66, -1.34],
+    target: [0.0, 1.00, 0.26],
   },
   hands: {
     label: 'Hand Close-up',
@@ -185,6 +185,44 @@ export function handCamera(bounds, aspect) {
     pos: [center.x, center.y, bounds.max.z + Math.max(distance, 0.30)],
     target: center.toArray(),
   };
+}
+
+// Look along the signer’s +Z axis, down towards the hands. Fit the complete
+// movement once so that the camera remains stationary during each stroke.
+export function signerCamera(bounds, aspect, trails) {
+  if (!bounds || bounds.isEmpty()) return CAMERA_PRESETS.pov;
+  const space = bounds.clone();
+  trails?.traverseVisible(mesh => {
+    if (mesh.isMesh && mesh.name.startsWith('Trail_')) space.expandByObject(mesh);
+  });
+  const center = space.getCenter(new THREE.Vector3());
+  const size = space.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  // Look across a raised hand and down at signs made at chest height.
+  const pitch = THREE.MathUtils.clamp(Math.atan2(1.33 - bounds.max.y, center.z), 0.24, 0.88);
+  const sin = Math.sin(pitch), cos = Math.cos(pitch);
+  const slope = Math.tan(THREE.MathUtils.degToRad(studioFov(aspect) / 2)) * 0.9;
+  let distance = 0.3;
+  for (const y of [-size.y, size.y]) {
+    for (const z of [-size.z, size.z]) {
+      const height = Math.abs(y * cos + z * sin);
+      const depth = z * cos - y * sin;
+      distance = Math.max(distance, Math.max(size.x / aspect, height) / slope - depth);
+    }
+  }
+  return {
+    pos: [center.x, center.y + distance * sin, center.z - distance * cos],
+    target: center.toArray(),
+  };
+}
+
+// The bust blocks the signed space from behind. Change only the render layer,
+// keeping the arm hierarchy, authored animation and trail visibility intact.
+export function setSignerView(root, enabled) {
+  root?.traverse(mesh => {
+    if (!mesh.isMesh || !/^(Mannequin_|Neck_Collar|Torso|Pedestal_|Shoulder_|UpperArm_)/.test(mesh.name)) return;
+    if (enabled) mesh.layers.disable(0);
+    else mesh.layers.enable(0);
+  });
 }
 
 function buildStudioEnvironment(renderer) {
@@ -518,7 +556,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   scene.background = softbox(new THREE.Color(0x488897));
   scene.fog = new THREE.Fog(0x0b0f17, 6.5, 14.0);
 
-  const width = Math.max(container.clientWidth || 640, 320);
+  const width = container.clientWidth || 640;
   const height = Math.max(container.clientHeight || 480, 320);
   const camera = new THREE.PerspectiveCamera(studioFov(width / height), width / height, 0.05, 40);
 
@@ -759,7 +797,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
         }
         currentTime = 0;
         setTimeNormalized(0);
-        updateHandCamera();
+        updateStudyCamera();
         onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (${activeClips.length} animation clip${activeClips.length === 1 ? '' : 's'})`);
         return;
       } catch (err) {
@@ -787,28 +825,36 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     scene.add(activeGroup);
     applyTrailVisibility(activeGroup);
     setTimeNormalized(phraseMode ? 0 : 0.5);
-    updateHandCamera();
+    updateStudyCamera();
     onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (open ticket kinematic preview)`);
   }
 
-  function updateHandCamera() {
-    if (presetKey !== 'hands' || userOrbiting) return;
-    if (!handBounds && activeGroup) handBounds = measureHandMotion(activeGroup, activeClips);
-    const preset = handCamera(handBounds, camera.aspect);
+  function updateStudyCamera(leavingSigner = false) {
+    const signer = presetKey === 'pov' && activeClips.length > 0;
+    setSignerView(activeGroup, signer);
+    stageGroup.visible = !signer;
+    if (userOrbiting) return;
+    let preset = CAMERA_PRESETS[presetKey];
+    if (signer || presetKey === 'hands') {
+      if (!handBounds && activeGroup) handBounds = measureHandMotion(activeGroup, activeClips);
+      preset = signer
+        ? signerCamera(handBounds, camera.aspect, activeGroup)
+        : handCamera(handBounds, camera.aspect);
+    }
     camGoalPos.set(...preset.pos);
     camGoalTarget.set(...preset.target);
+    // A switch between opposite sides would otherwise travel through the model.
+    if (presetKey === 'pov' || leavingSigner) {
+      camera.position.copy(camGoalPos);
+      camTarget.copy(camGoalTarget);
+    }
   }
 
   function setCameraPreset(key) {
+    const fromSigner = presetKey === 'pov';
     presetKey = Object.hasOwn(CAMERA_PRESETS, key) ? key : 'front';
     userOrbiting = false;
-    if (presetKey === 'hands') {
-      updateHandCamera();
-      return;
-    }
-    const preset = CAMERA_PRESETS[presetKey];
-    camGoalPos.set(...preset.pos);
-    camGoalTarget.set(...preset.target);
+    updateStudyCamera(fromSigner);
   }
 
   let lastFrame = performance.now();
@@ -865,12 +911,12 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   animate();
 
   const onResize = () => {
-    const w = Math.max(container.clientWidth || 640, 320);
+    const w = container.clientWidth || 640;
     const h = Math.max(container.clientHeight || 480, 320);
     camera.aspect = w / h;
     camera.fov = studioFov(camera.aspect);
     camera.updateProjectionMatrix();
-    updateHandCamera();
+    updateStudyCamera();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h);
   };
@@ -903,6 +949,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     setTrailsVisible(visible) {
       showTrails = Boolean(visible);
       applyTrailVisibility(activeGroup);
+      if (presetKey === 'pov') updateStudyCamera();
     },
     setCameraPreset,
     dispose() {
