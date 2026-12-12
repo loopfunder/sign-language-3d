@@ -1101,9 +1101,78 @@ def _glb_to_embedded_gltf(glb_path, gltf_path):
             "byteLength": exact_len,
             "uri": "data:application/octet-stream;base64," + base64.b64encode(raw).decode("ascii"),
         }
-    with open(gltf_path, "w", encoding="utf-8") as out:
+    with open(gltf_path, "w", encoding="utf-8", newline="\n") as out:
         json.dump(doc, out, separators=(",", ":"))
         out.write("\n")
+
+
+def _calibration_band(root, bronze):
+    """A single mesh of small inlaid graduation marks on the slate footing."""
+    from math import sin,cos,tau
+    bm = bmesh.new()
+    def radius(z):
+        return .295-(z-.072)*.020/.113
+    def strip(rows, loop=False):
+        rings = [[bm.verts.new(v) for v in row] for row in rows]
+        for a,b in zip(rings,rings[1:] + ([rings[0]] if loop else [])):
+            for j in range(4):
+                k = (j+1)%4
+                bm.faces.new((a[j],a[k],b[k],b[j]))
+        if not loop:
+            bm.faces.new(tuple(reversed(rings[0])))
+            bm.faces.new(tuple(rings[-1]))
+    # The two fine rails follow the actual 32 facets of the pedestal.
+    for h in (.097, .154):
+        profile = ((-.0024,-.002),(.0027,-.002),(.0027,.002),(-.0024,.002))
+        strip([[(cos(a)*(radius(h+v)+d),sin(a)*(radius(h+v)+d),h+v)
+                for d,v in profile] for a in [i*tau/32 for i in range(32)]], True)
+    # A longer index every fourth mark and a short diamond between.
+    for i in range(64):
+        a = i*tau/64
+        s,c = sin(a),cos(a)
+        length = .017 if i%4==0 else (.009 if i%2==0 else .0055)
+        width = .0057 if i%4==0 else .0037
+        def vertex(u,v,d):
+            h = .1255 + v
+            r = radius(h)*(1 if i%2==0 else cos(tau/64)) + d
+            return c*r-s*u,s*r+c*u,h
+        diamond = [(0,-length),(width,0),(0,length),(-width,0)]
+        strip([[vertex(u*q,v*q,d) for u,v in diamond]
+               for d,q in ((-.002,1),(.002,1),(.0034,.69))])
+    return _finalize_mesh_object("Pedestal_Bronze_Graduations",bm,bronze,
+                                 parent=root,smooth=False)
+
+
+def _trail_finish(mats):
+    """Preserve hue against the ivory torso in bright studio lighting."""
+    for key,col in [("gold_trail",(1,.286,.013,1)),("cyan_trail",(.012,.64,.91,1))]:
+        bsdf = mats[key].node_tree.nodes.get("Principled BSDF")
+        bsdf.inputs["Base Color"].default_value = col
+        bsdf.inputs["Emission Color"].default_value = col
+        bsdf.inputs["Emission Strength"].default_value = 1.16
+        bsdf.inputs["Roughness"].default_value = .31
+
+
+def _stabilize_export():
+    """Use a stable face order for Blender's hash-ordered UV spheres."""
+    for obj in bpy.context.scene.objects:
+        if obj.type!="MESH" or not obj.name.startswith(
+                ("Knuckle_","Mannequin_Ear_","Wrist_Ball_","Shoulder_Ball_",
+                 "Thenar_","Elbow_Ball_")):
+            continue
+        mesh = obj.data
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bm.verts.index_update()
+        ordered=sorted(bm.faces,key=lambda f:tuple(sorted(v.index for v in f.verts)))
+        rank={f:i for i,f in enumerate(ordered)}
+        bm.faces.sort(key=rank.get)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+    for image in bpy.data.images:
+        if image.packed_file:
+            image.filepath_raw = "//"+image.name+".jpg"
 
 
 def build_sign_scene(
@@ -1153,6 +1222,12 @@ def build_sign_scene(
     bpy.context.view_layer.update()
 
     if out_gltf:
+        # Keep the low-level scene builder usable by custom exporters that finish
+        # their own pedestal. Apply this treatment once on our export path only.
+        _calibration_band(rig["root"], mats["bronze"])
+        _trail_finish(mats)
+        _stabilize_export()
+        bpy.context.view_layer.update()
         os.makedirs(os.path.dirname(os.path.abspath(out_gltf)), exist_ok=True)
         want_embedded = (export_format == "GLTF_EMBEDDED") or out_gltf.lower().endswith(".gltf")
         tmp_glb = None
@@ -1168,6 +1243,8 @@ def build_sign_scene(
                 export_format="GLB",
                 export_yup=True,
                 export_apply=False,
+                # Still viewers should show the same pose as the Cycles portrait.
+                export_current_frame=True,
                 export_animations=True,
                 export_animation_mode="SCENE",
                 export_anim_scene_split_object=False,
