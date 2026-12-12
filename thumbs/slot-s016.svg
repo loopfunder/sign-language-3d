@@ -41,7 +41,7 @@
   <line x1="102" y1="128" x2="138" y2="128" stroke="url(#bronze)" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- Luminous Golden (Right) & Cyan (Left) Kinematic Motion Arc Diagram -->
-  
+
         <ellipse cx="120" cy="104" rx="34" ry="18" fill="none" stroke="#f5be4f" stroke-width="2.2" stroke-dasharray="4 2"/>
         <circle cx="120" cy="104" r="7" fill="none" stroke="#45cde8" stroke-width="2"/>
         <polygon points="154,104 148,98 148,110" fill="#f5be4f"/>

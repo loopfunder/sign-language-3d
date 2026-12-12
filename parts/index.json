@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
-    "built": 3,
-    "open": 27
+    "built": 17,
+    "open": 13
   },
   "credits": [
     {
@@ -25,6 +25,91 @@
           "id": "s003",
           "gloss": "I LOVE YOU",
           "title": "I LOVE YOU — Raised ILY Emblem"
+        },
+        {
+          "id": "s006",
+          "gloss": "LEARN",
+          "title": "LEARN — Lift From Palm to Forehead"
+        },
+        {
+          "id": "s007",
+          "gloss": "WELCOME",
+          "title": "WELCOME — Sweeping Inward Gesture"
+        },
+        {
+          "id": "s010",
+          "gloss": "FUTURE",
+          "title": "FUTURE — Forward Cheek Horizon Arc"
+        },
+        {
+          "id": "s015",
+          "gloss": "LIGHT",
+          "title": "LIGHT — Overhead Radiant Bloom"
+        },
+        {
+          "id": "s017",
+          "gloss": "PLEASE",
+          "title": "PLEASE — Circular Chest Glide"
+        },
+        {
+          "id": "s018",
+          "gloss": "YES",
+          "title": "YES — Decisive Wrist Nod"
+        },
+        {
+          "id": "s019",
+          "gloss": "NO",
+          "title": "NO — Crisp Two-Finger Snap"
+        },
+        {
+          "id": "s020",
+          "gloss": "HOME",
+          "title": "HOME — Mouth to Cheek Arc"
+        },
+        {
+          "id": "s021",
+          "gloss": "DREAM",
+          "title": "DREAM — Rising Undulating Index"
+        }
+      ]
+    },
+    {
+      "handle": "~studio-vet-delta",
+      "signs": [
+        {
+          "id": "s004",
+          "gloss": "FRIEND",
+          "title": "FRIEND — Interlocking Hooked Fingers"
+        }
+      ]
+    },
+    {
+      "handle": "~kestrel-workshop",
+      "signs": [
+        {
+          "id": "s005",
+          "gloss": "WATER",
+          "title": "WATER — W-Hand Double Chin Tap"
+        }
+      ]
+    },
+    {
+      "handle": "~loopfunder-team",
+      "signs": [
+        {
+          "id": "s012",
+          "gloss": "HELP",
+          "title": "HELP — Uplifted Palm & Thumbs-Up"
+        },
+        {
+          "id": "s013",
+          "gloss": "TIME",
+          "title": "TIME — Double Tap on Wrist"
+        },
+        {
+          "id": "s014",
+          "gloss": "MUSIC",
+          "title": "MUSIC — Conducting Across Forearm"
         }
       ]
     }
@@ -77,7 +162,7 @@
         },
         "preview": "thumbs/slot-s001.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s001/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s001/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -90,24 +175,24 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "b1440f3731a99514b5c292134e8c9f1b2c54d9aef198efeaefc066df33a2d244",
-        "total_bytes": 821616
+        "bundle_sha256": "f741726bef2be4a55d50e594f8d733c953f0ecb8550dac403112a0a337ffdaee",
+        "total_bytes": 970906
       },
       "geometry": {
-        "triangles": 22024,
-        "vertices": 11180,
-        "parts": 93,
+        "triangles": 23816,
+        "vertices": 14508,
+        "parts": 94,
         "materials": 4,
         "textures": 9,
         "animations": 1,
         "skins": 0,
         "height_m": 1.39,
-        "surface_area_m2": 2.92,
+        "surface_area_m2": 3,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7831,
-        "distinct_normals": 2126,
-        "total_bytes": 821616,
+        "off_axis_area_share": 0.7854,
+        "distinct_normals": 2134,
+        "total_bytes": 970906,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -126,7 +211,7 @@
             0.8086757063865662
           ]
         },
-        "fingerprint_hash": "abe4d31161e292d5aada9596cb7dc5285acd1113e0245b1ae6dfe8551cf87476"
+        "fingerprint_hash": "ed6961cf259859b30e761297127b3f8fd05e0d841fd7f56e5545a93a9307cd17"
       }
     },
     {
@@ -176,7 +261,7 @@
         },
         "preview": "thumbs/slot-s002.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s002/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s002/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -189,24 +274,24 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "5d3e4d6bb8014427e75174821d5713dbeeef32929925ff073dd702bbc6adbcaf",
-        "total_bytes": 817968
+        "bundle_sha256": "7ec31e221f60be8933f85e219113a0fa919f270c382618bc6389bd5bcecd911d",
+        "total_bytes": 970864
       },
       "geometry": {
-        "triangles": 22024,
-        "vertices": 11180,
-        "parts": 93,
+        "triangles": 23816,
+        "vertices": 14508,
+        "parts": 94,
         "materials": 4,
         "textures": 9,
         "animations": 1,
         "skins": 0,
         "height_m": 1.39,
-        "surface_area_m2": 2.92,
+        "surface_area_m2": 3.01,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7838,
-        "distinct_normals": 2127,
-        "total_bytes": 817968,
+        "off_axis_area_share": 0.7855,
+        "distinct_normals": 2130,
+        "total_bytes": 970864,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -216,16 +301,16 @@
           ],
           "max": [
             0.3449999988079071,
-            1.394000083208084,
+            1.392418885187772,
             0.7064722180366516
           ],
           "extent": [
             0.6899999976158142,
-            1.394000083208084,
+            1.392418885187772,
             1.0514722168445587
           ]
         },
-        "fingerprint_hash": "bc2a326cdb2532051829d444c3d8e61ea045c3fb8eb459f793a2ef3f4900fdf6"
+        "fingerprint_hash": "87be53299b31c8f246c318f5eee8146f25c5e6c17e416230b95431cbe818d0de"
       }
     },
     {
@@ -275,7 +360,7 @@
         },
         "preview": "thumbs/slot-s003.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s003/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s003/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -288,24 +373,24 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "b7b604815627a803651d3a292431d84fea715b7b15cde53669f45d994b3b1156",
-        "total_bytes": 807446
+        "bundle_sha256": "1a344eaf5408820f904316d5b23b2eb196dc1ec215e706c7ccf164a5b2802ee1",
+        "total_bytes": 965274
       },
       "geometry": {
-        "triangles": 21824,
-        "vertices": 11080,
-        "parts": 93,
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
         "materials": 4,
         "textures": 9,
         "animations": 1,
         "skins": 0,
         "height_m": 1.39,
-        "surface_area_m2": 2.91,
+        "surface_area_m2": 3,
         "degenerate_triangles": 0,
         "degenerate_ratio": 0,
-        "off_axis_area_share": 0.7833,
-        "distinct_normals": 2120,
-        "total_bytes": 807446,
+        "off_axis_area_share": 0.7853,
+        "distinct_normals": 2146,
+        "total_bytes": 965274,
         "file_count": 3,
         "bounds": {
           "min": [
@@ -315,16 +400,16 @@
           ],
           "max": [
             0.3449999988079071,
-            1.394000083208084,
-            0.38056994596673216
+            1.3938354517373126,
+            0.42743716627155487
           ],
           "extent": [
             0.9333162009716034,
-            1.394000083208084,
-            0.7255699447746393
+            1.3938354517373126,
+            0.7724371650794619
           ]
         },
-        "fingerprint_hash": "527208da0a855abe973f4610a5b82805d268f0a69287e13a2216af73a8823ee6"
+        "fingerprint_hash": "2579acf0929f936eae0b53be2cf175efa1296987d36e997e40b70447b6c5424f"
       }
     },
     {
@@ -339,8 +424,8 @@
       "motion_arc": "interlock_flip",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~studio-vet-delta",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -358,7 +443,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s004.svg",
+      "preview": "shots/parts/s004.jpg",
       "detail": {
         "summary": "Dominant and non-dominant hooked index fingers interlock cleanly at chest height, separate briefly, and reverse orientation along interwoven golden and cyan trails.",
         "tier": "starter",
@@ -374,13 +459,57 @@
         },
         "preview": "thumbs/slot-s004.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s004/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s004/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s004/part.gltf",
+        "metaUrl": "parts/s004/part.json",
+        "title": "FRIEND — Interlocking Hooked Fingers",
+        "note": "Two hooked X-hand index fingers interlock at chest height, right hook on top, then slide apart, roll over, and re-hook with the left hook on top along interwoven golden and cyan arcs.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "c1e1af91a2f78af6e02a05a6f9c15badd7280587703b4720811ef9d1fc37b929",
+        "total_bytes": 1036718
+      },
+      "geometry": {
+        "triangles": 25456,
+        "vertices": 15332,
+        "parts": 95,
+        "materials": 5,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 3.02,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7843,
+        "distinct_normals": 2156,
+        "total_bytes": 1036718,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3818337424827456,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3921754594366476,
+            0.44419997930526733
+          ],
+          "extent": [
+            0.7268337412906527,
+            1.3921754594366476,
+            0.7891999781131744
+          ]
+        },
+        "fingerprint_hash": "9b8e7aff2e85c3655b0d779da2fb80d9822157c87f2ba3829009b88379b697e1"
+      }
     },
     {
       "id": "s005",
@@ -394,8 +523,8 @@
       "motion_arc": "double_tap",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~kestrel-workshop",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -413,7 +542,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s005.svg",
+      "preview": "shots/parts/s005.jpg",
       "detail": {
         "summary": "Crisp three-finger W-handshape (index, middle, ring extended and splayed) brings the index edge cleanly to the chin for two rhythmic taps along a compact golden pulse arc.",
         "tier": "starter",
@@ -429,13 +558,57 @@
         },
         "preview": "thumbs/slot-s005.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s005/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s005/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s005/part.gltf",
+        "metaUrl": "parts/s005/part.json",
+        "title": "WATER — W-Hand Double Chin Tap",
+        "note": "Dominant W hand (index, middle and ring splayed, thumb over the pinky) rises palm-left with fingers up and taps the index fingertip on the chin twice along a compact golden pulse arc.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "48dfe9f8ccda970b25fc28de0077709a3ec780cb682648612e9a9ab80f079367",
+        "total_bytes": 977567
+      },
+      "geometry": {
+        "triangles": 24016,
+        "vertices": 14608,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.98,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7823,
+        "distinct_normals": 2175,
+        "total_bytes": 977567,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3946575934156518,
+            0.4200411327840677
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.3946575934156518,
+            0.7650411315919747
+          ]
+        },
+        "fingerprint_hash": "a601b67a8475bd43f5a7e19a878a90ab563a465aeee2025dfb9c5f20f6726791"
+      }
     },
     {
       "id": "s006",
@@ -449,8 +622,8 @@
       "motion_arc": "lift_to_brow",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -468,7 +641,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s006.svg",
+      "preview": "shots/parts/s006.jpg",
       "detail": {
         "summary": "Dominant hand gathers knowledge from the upturned non-dominant open palm, closing into a pinched-O as it rises cleanly to the forehead along a soaring golden arc.",
         "tier": "starter",
@@ -484,13 +657,57 @@
         },
         "preview": "thumbs/slot-s006.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s006/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s006/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s006/part.gltf",
+        "metaUrl": "parts/s006/part.json",
+        "title": "LEARN — Lift From Palm to Forehead",
+        "note": "Dominant right open hand gathers from the upturned left palm into a pinched-O and lifts along a soaring golden arc to touch the forehead at the apex.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "d5dd66fe4dc67a4b88f77e977a40ac55661a0cb78861871c0670b677b9298ec6",
+        "total_bytes": 1008223
+      },
+      "geometry": {
+        "triangles": 24256,
+        "vertices": 14732,
+        "parts": 95,
+        "materials": 5,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 3.01,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7815,
+        "distinct_normals": 2143,
+        "total_bytes": 1008223,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3936049551881373,
+            0.44526698027602973
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.3936049551881373,
+            0.7902669790839368
+          ]
+        },
+        "fingerprint_hash": "5f518dc5d3a00e90776df13302ac21dc354d94fabafae54023a954962b193a35"
+      }
     },
     {
       "id": "s007",
@@ -504,8 +721,8 @@
       "motion_arc": "sweep_in",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -523,7 +740,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s007.svg",
+      "preview": "shots/parts/s007.jpg",
       "detail": {
         "summary": "Open dominant palm extends hospitably forward with palm upward and sweeps gracefully inward toward the waist in a broad golden invitation arc.",
         "tier": "starter",
@@ -539,13 +756,57 @@
         },
         "preview": "thumbs/slot-s007.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s007/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s007/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s007/part.gltf",
+        "metaUrl": "parts/s007/part.json",
+        "title": "WELCOME — Sweeping Inward Gesture",
+        "note": "Dominant right open hand, palm up, reaches forward and out to the right in invitation, then sweeps inward toward the waist along a broad golden arc.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "e7486cced1721e7c775ac9d41ff76cb4cd0787805e7d6029f584282a7ddf7bbc",
+        "total_bytes": 970921
+      },
+      "geometry": {
+        "triangles": 23816,
+        "vertices": 14508,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 3,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7865,
+        "distinct_normals": 2135,
+        "total_bytes": 970921,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.6941692851378379,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3936022296387753,
+            0.53429114818573
+          ],
+          "extent": [
+            1.039169283945745,
+            1.3936022296387753,
+            0.8792911469936371
+          ]
+        },
+        "fingerprint_hash": "c9c8747b6bb7a62de6542f08da37a74c7fd356cc22abb14b1f0958e0fdc8428c"
+      }
     },
     {
       "id": "s008",
@@ -594,7 +855,7 @@
         },
         "preview": "thumbs/slot-s008.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s008/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s008/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -649,7 +910,7 @@
         },
         "preview": "thumbs/slot-s009.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s009/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s009/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -669,8 +930,8 @@
       "motion_arc": "forward_arc",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -688,7 +949,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s010.svg",
+      "preview": "shots/parts/s010.jpg",
       "detail": {
         "summary": "Dominant flat-B hand poised edge-forward beside the right cheek sweeps decisively forward in an elevated golden horizon arc representing time ahead.",
         "tier": "starter",
@@ -704,13 +965,57 @@
         },
         "preview": "thumbs/slot-s010.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s010/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s010/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s010/part.gltf",
+        "metaUrl": "parts/s010/part.json",
+        "title": "FUTURE — Forward Cheek Horizon Arc",
+        "note": "Dominant right flat-B hand starts edge-forward beside the right cheek and sweeps decisively forward and up along an elevated golden horizon arc to full extension at the apex.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "dea84a80eeeb473a805cab3707b3e39bc099b8b534cbadf12b138cace74b3da3",
+        "total_bytes": 964923
+      },
+      "geometry": {
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.99,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7706,
+        "distinct_normals": 2132,
+        "total_bytes": 964923,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3933502846133956,
+            0.7078581958152712
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.3933502846133956,
+            1.0528581946231783
+          ]
+        },
+        "fingerprint_hash": "a1f2590f56958b23e785e18028c4649188e38a6ef293e271f290a4ce0b7970a3"
+      }
     },
     {
       "id": "s011",
@@ -759,7 +1064,7 @@
         },
         "preview": "thumbs/slot-s011.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s011/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s011/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -779,8 +1084,8 @@
       "motion_arc": "dual_lift",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -798,7 +1103,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s012.svg",
+      "preview": "shots/parts/s012.jpg",
       "detail": {
         "summary": "Dominant A/thumbs-up fist seats cleanly on the upturned non-dominant flat palm as both arms lift steadily upward together along twin rising golden and cyan arcs.",
         "tier": "starter",
@@ -814,13 +1119,57 @@
         },
         "preview": "thumbs/slot-s012.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s012/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s012/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s012/part.gltf",
+        "metaUrl": "parts/s012/part.json",
+        "title": "HELP — Uplifted Palm & Thumbs-Up",
+        "note": "The right thumb points up as the open left palm carries the fist in one lift. This study awaits fluent Deaf signer review.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "6c0d99018176935c98de15031ed70650568098880c8565f1e148e3cbec43d7fb",
+        "total_bytes": 1240213
+      },
+      "geometry": {
+        "triangles": 24256,
+        "vertices": 14732,
+        "parts": 95,
+        "materials": 5,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 3,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7815,
+        "distinct_normals": 2082,
+        "total_bytes": 1240213,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.39420330293529,
+            0.41095811128616333
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.39420330293529,
+            0.7559581100940704
+          ]
+        },
+        "fingerprint_hash": "be35868adeea0bceef4f474d0896dd565eeb0007eb0f2886f4d8651b2f12b58e"
+      }
     },
     {
       "id": "s013",
@@ -834,8 +1183,8 @@
       "motion_arc": "double_tap",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -853,7 +1202,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s013.svg",
+      "preview": "shots/parts/s013.jpg",
       "detail": {
         "summary": "Non-dominant forearm rests cleanly across the lower chest while the dominant index finger taps the dorsal bronze wrist cuff twice in a sharp golden pulse.",
         "tier": "starter",
@@ -869,13 +1218,57 @@
         },
         "preview": "thumbs/slot-s013.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s013/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s013/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s013/part.gltf",
+        "metaUrl": "parts/s013/part.json",
+        "title": "TIME — Double Tap on Wrist",
+        "note": "A bent right index taps the left wrist twice with a clear rebound. This study awaits fluent Deaf signer review.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "2a9c42920872d679331464d50ce90c1bc14b712b4e5764b4f0e3af19a994a385",
+        "total_bytes": 1247064
+      },
+      "geometry": {
+        "triangles": 24496,
+        "vertices": 14856,
+        "parts": 96,
+        "materials": 5,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.99,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.778,
+        "distinct_normals": 2175,
+        "total_bytes": 1247064,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.35347745085661464,
+            1.394826224125986,
+            0.4286520183086395
+          ],
+          "extent": [
+            0.6984774496645217,
+            1.394826224125986,
+            0.7736520171165466
+          ]
+        },
+        "fingerprint_hash": "1ea52fe447aa1a12d9c2770f19692a00d69571253909766c3498a12d3d3f1aa3"
+      }
     },
     {
       "id": "s014",
@@ -889,8 +1282,8 @@
       "motion_arc": "wave_conduct",
       "tier": "standard",
       "points": 8,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~loopfunder-team",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -908,7 +1301,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s014.svg",
+      "preview": "shots/parts/s014.jpg",
       "detail": {
         "summary": "Non-dominant forearm anchors horizontally in front of the torso while the dominant open hand glides rhythmically back and forth above it in a sinuous golden wave.",
         "tier": "standard",
@@ -924,13 +1317,57 @@
         },
         "preview": "thumbs/slot-s014.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s014/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s014/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s014/part.gltf",
+        "metaUrl": "parts/s014/part.json",
+        "title": "MUSIC — Conducting Across Forearm",
+        "note": "The right flat hand sweeps across the left forearm and back above the steady palm. This study awaits fluent Deaf signer review.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "0a505614bee08dbd2408899d9f4ca32c196bcb5319d708b4eeb225e1dec68b45",
+        "total_bytes": 1265544
+      },
+      "geometry": {
+        "triangles": 25296,
+        "vertices": 15256,
+        "parts": 96,
+        "materials": 5,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 3.04,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7839,
+        "distinct_normals": 2117,
+        "total_bytes": 1265544,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.39078581601318507,
+            1.3941582393310104,
+            0.40441054105758667
+          ],
+          "extent": [
+            0.7357858148210922,
+            1.3941582393310104,
+            0.7494105398654938
+          ]
+        },
+        "fingerprint_hash": "4e78d36044682a4fd102ee11e68450c3d8829e2bb0ce7befd8f25cf9fe573826"
+      }
     },
     {
       "id": "s015",
@@ -944,8 +1381,8 @@
       "motion_arc": "bloom_up",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -963,7 +1400,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s015.svg",
+      "preview": "shots/parts/s015.jpg",
       "detail": {
         "summary": "Dominant pinched-O hand rises to head level and opens crisply into a radiant spread-5 handshape, casting an upward golden burst arc.",
         "tier": "starter",
@@ -979,13 +1416,57 @@
         },
         "preview": "thumbs/slot-s015.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s015/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s015/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s015/part.gltf",
+        "metaUrl": "parts/s015/part.json",
+        "title": "LIGHT — Overhead Radiant Bloom",
+        "note": "Dominant right pinched-O rises from the shoulder to above head level and blooms open into a radiant spread-5 hand along an upward golden burst arc.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "c89ea47421bb82d6cc9c9fc0150bb7823ccf948db3fe85cb4c38f7c0b18dab35",
+        "total_bytes": 964491
+      },
+      "geometry": {
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.62,
+        "surface_area_m2": 2.99,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7853,
+        "distinct_normals": 2126,
+        "total_bytes": 964491,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.6242539023744385,
+            0.4191732531065705
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.6242539023744385,
+            0.7641732519144776
+          ]
+        },
+        "fingerprint_hash": "4688f49d7b3d55a350ceb525a4c80054cd3cf6ed7e870156ea1fe44bc9f2fef4"
+      }
     },
     {
       "id": "s016",
@@ -1034,7 +1515,7 @@
         },
         "preview": "thumbs/slot-s016.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s016/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1054,8 +1535,8 @@
       "motion_arc": "chest_circle",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -1073,7 +1554,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s017.svg",
+      "preview": "shots/parts/s017.jpg",
       "detail": {
         "summary": "Open dominant flat hand rests lightly over the sternum and traces a serene, unhurried circular orbit along a closed golden ring.",
         "tier": "starter",
@@ -1089,13 +1570,57 @@
         },
         "preview": "thumbs/slot-s017.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s017/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s017/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s017/part.gltf",
+        "metaUrl": "parts/s017/part.json",
+        "title": "PLEASE — Circular Chest Glide",
+        "note": "Dominant right open flat hand rests over the sternum and glides in two serene circles on the chest, traced by a closed golden ring.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "b50644c4b6b6dcb5bf5416a3c2afbb477e782aa2c7d521e9d323ef9867431915",
+        "total_bytes": 1000760
+      },
+      "geometry": {
+        "triangles": 24816,
+        "vertices": 15008,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.99,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7833,
+        "distinct_normals": 2166,
+        "total_bytes": 1000760,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.394448626308042,
+            0.4200411327840677
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.394448626308042,
+            0.7650411315919747
+          ]
+        },
+        "fingerprint_hash": "dd66b2ff47d227e8e5e7afa9ff3424029f6f877b2efc4cb696718853e9611d8b"
+      }
     },
     {
       "id": "s018",
@@ -1109,8 +1634,8 @@
       "motion_arc": "double_tap",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -1128,7 +1653,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s018.svg",
+      "preview": "shots/parts/s018.jpg",
       "detail": {
         "summary": "Dominant S-fist held cleanly at shoulder height flexes forward and back twice from the bronze wrist joint, echoed by a subtle affirmative head nod.",
         "tier": "starter",
@@ -1144,13 +1669,57 @@
         },
         "preview": "thumbs/slot-s018.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s018/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s018/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s018/part.gltf",
+        "metaUrl": "parts/s018/part.json",
+        "title": "YES — Decisive Wrist Nod",
+        "note": "Dominant right S-fist held at shoulder height nods forward from the bronze wrist twice, echoed by a subtle head nod, along a compact golden nod arc.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "833b8aac4fa25b696e1549f67f8d9ea253ce52037f62eb7bda7cef160f944637",
+        "total_bytes": 964763
+      },
+      "geometry": {
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.98,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7826,
+        "distinct_normals": 2152,
+        "total_bytes": 964763,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.4207404224066414,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3932101815428384,
+            0.4552326500415802
+          ],
+          "extent": [
+            0.7657404212145484,
+            1.3932101815428384,
+            0.8002326488494873
+          ]
+        },
+        "fingerprint_hash": "d7ed43d4fe6f45854221f250e6d646ad6b92efa4b505acb8f3822d1935057e9a"
+      }
     },
     {
       "id": "s019",
@@ -1164,8 +1733,8 @@
       "motion_arc": "double_tap",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -1183,7 +1752,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s019.svg",
+      "preview": "shots/parts/s019.jpg",
       "detail": {
         "summary": "Extended index and middle fingers close sharply onto the opposing thumb twice in front of the right shoulder with a subtle negating head turn.",
         "tier": "starter",
@@ -1199,13 +1768,57 @@
         },
         "preview": "thumbs/slot-s019.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s019/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s019/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s019/part.gltf",
+        "metaUrl": "parts/s019/part.json",
+        "title": "NO — Crisp Two-Finger Snap",
+        "note": "Dominant right index and middle fingers snap shut onto the thumb twice in front of the right shoulder, with a subtle negating head turn and a compact golden snap arc.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "604a86b0d1aa041c5964dc9b9af15a4e8e7cc2c574686767df94c972f37ec08f",
+        "total_bytes": 965124
+      },
+      "geometry": {
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.97,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7725,
+        "distinct_normals": 2153,
+        "total_bytes": 965124,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.39853087673744647,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.39476686216597,
+            0.45523273944854736
+          ],
+          "extent": [
+            0.7435308755453536,
+            1.39476686216597,
+            0.8002327382564545
+          ]
+        },
+        "fingerprint_hash": "33f2f80b764d931da978d22bea0d92e763599cdccc4fec0f39835d7c77977f07"
+      }
     },
     {
       "id": "s020",
@@ -1219,8 +1832,8 @@
       "motion_arc": "salute_out",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -1238,7 +1851,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s020.svg",
+      "preview": "shots/parts/s020.jpg",
       "detail": {
         "summary": "Compact pinched-O fingertips touch lightly near the chin/mouth then hop cleanly in a graceful curved golden arc to the upper cheek.",
         "tier": "starter",
@@ -1254,13 +1867,57 @@
         },
         "preview": "thumbs/slot-s020.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s020/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s020/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s020/part.gltf",
+        "metaUrl": "parts/s020/part.json",
+        "title": "HOME — Mouth to Cheek Arc",
+        "note": "Dominant right pinched-O touches beside the mouth, then hops along a curved golden arc to touch the upper cheek at the apex.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "07356866616f2932d80e37cc7cae8a40bc77ee7bbd6cd010e8913076fc9eb6ff",
+        "total_bytes": 965027
+      },
+      "geometry": {
+        "triangles": 23616,
+        "vertices": 14408,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.39,
+        "surface_area_m2": 2.97,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7735,
+        "distinct_normals": 2151,
+        "total_bytes": 965027,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.3449999988079071,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.3946180530179255,
+            0.41987966979272473
+          ],
+          "extent": [
+            0.6899999976158142,
+            1.3946180530179255,
+            0.7648796686006318
+          ]
+        },
+        "fingerprint_hash": "c3097447eea25b943f32e7215bd1bdff5c707dfd2073435e359490139483766a"
+      }
     },
     {
       "id": "s021",
@@ -1274,8 +1931,8 @@
       "motion_arc": "wave_up",
       "tier": "standard",
       "points": 8,
-      "built": false,
-      "builder": null,
+      "built": true,
+      "builder": "~archive-builder",
       "arrivedAt": null,
       "height_band": {
         "min_m": 0.75,
@@ -1293,7 +1950,7 @@
           1.2
         ]
       },
-      "preview": "thumbs/slot-s021.svg",
+      "preview": "shots/parts/s021.jpg",
       "detail": {
         "summary": "Dominant index finger starts at the forehead and floats upward and outward in an undulating golden ribbon while smoothly curling and uncurling into a hook.",
         "tier": "standard",
@@ -1309,13 +1966,57 @@
         },
         "preview": "thumbs/slot-s021.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s021/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s021/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/s021/part.gltf",
+        "metaUrl": "parts/s021/part.json",
+        "title": "DREAM — Rising Undulating Index",
+        "note": "Dominant right index finger leaves the forehead and floats upward and outward, curling into a hook and straightening as it rises along an undulating golden ribbon.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "be501dee2bae201b97298cae68c3cd9682c5c8380e26e845297d2d3f0c70c154",
+        "total_bytes": 971170
+      },
+      "geometry": {
+        "triangles": 23816,
+        "vertices": 14508,
+        "parts": 94,
+        "materials": 4,
+        "textures": 9,
+        "animations": 1,
+        "skins": 0,
+        "height_m": 1.57,
+        "surface_area_m2": 2.99,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.7839,
+        "distinct_normals": 2165,
+        "total_bytes": 971170,
+        "file_count": 3,
+        "bounds": {
+          "min": [
+            -0.37264434530779017,
+            0,
+            -0.3449999988079071
+          ],
+          "max": [
+            0.3449999988079071,
+            1.574612268755024,
+            0.4191732531065705
+          ],
+          "extent": [
+            0.7176443441156972,
+            1.574612268755024,
+            0.7641732519144776
+          ]
+        },
+        "fingerprint_hash": "8c03d77b9489121b96d37a1ce01f65549922ad46d294cfafcb8ec2bc86e710d7"
+      }
     },
     {
       "id": "s022",
@@ -1364,7 +2065,7 @@
         },
         "preview": "thumbs/slot-s022.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s022/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s022/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1419,7 +2120,7 @@
         },
         "preview": "thumbs/slot-s023.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s023/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s023/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1474,7 +2175,7 @@
         },
         "preview": "thumbs/slot-s024.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s024/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s024/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1529,7 +2230,7 @@
         },
         "preview": "thumbs/slot-s025.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s025/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s025/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1584,7 +2285,7 @@
         },
         "preview": "thumbs/slot-s026.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s026/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s026/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1639,7 +2340,7 @@
         },
         "preview": "thumbs/slot-s027.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s027/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s027/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1694,7 +2395,7 @@
         },
         "preview": "thumbs/slot-s028.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s028/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s028/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1749,7 +2450,7 @@
         },
         "preview": "thumbs/slot-s029.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s029/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s029/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]
@@ -1804,7 +2505,7 @@
         },
         "preview": "thumbs/slot-s030.svg",
         "needs": [
-          "Animated Blender glTF 2.0 bundle at parts/s030/part.gltf + part.json (<= 2 MiB)",
+          "Animated Blender glTF 2.0 bundle at parts/s030/part.gltf + part.json + optional build.py (<= 8 MiB)",
           "Shared alabaster mannequin + 22-DOF articulated hand rig (tools/rig/signer_rig.py) with >= 2 baked PBR textures",
           "Frames 1..60 @ 24fps (apex pose at frame 30), luminous gold/cyan motion trails, Modal L4 Cycles jury verified"
         ]

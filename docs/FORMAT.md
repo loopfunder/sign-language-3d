@@ -1,9 +1,9 @@
 # Bundle Format Specification (`sign-language-3d`)
 
-Each accepted sign occupies one slot folder `parts/s001/` through `parts/s030/` containing **up to 3 UTF-8 files** (`part.gltf`, `part.json`, and optional `build.py`, `<= 8 MiB` combined):
+Use one slot directory from `parts/s001/` through `parts/s030/`. Keep the full UTF-8 bundle within 8 MiB.
 
-1. `parts/sNNN/part.gltf` — Self-contained embedded glTF 2.0 JSON (all buffers and JPEG/PNG textures embedded as `data:` URIs; zero external URIs).
-2. `parts/sNNN/part.json` — Clean metadata JSON:
+1. `parts/sNNN/part.gltf` (required) — Embed glTF 2.0 buffers and PNG or JPEG textures. Include at least one animation clip, three PBR materials and two baked textures. Use 2,500–65,000 unique triangles and images up to 2048 px per side.
+2. `parts/sNNN/part.json` (required) — Use exactly the five fields shown below in strict JSON up to 8 KiB. Use 2–100 characters for the title and 10–240 for the note.
    ```json
    {
      "title": "HELLO — Temple Salute Greeting",
@@ -13,12 +13,13 @@ Each accepted sign occupies one slot folder `parts/s001/` through `parts/s030/` 
      "tool_version": "4.2.9"
    }
    ```
+3. `parts/sNNN/build.py` (optional) — Supply a non-empty UTF-8 Blender script of at most 65,536 bytes with the executable bit off. Keep the shared rig in `tools/rig/signer_rig.py`, outside the bundle.
 
 ## Coordinate Frame & Envelope
 
 - **Blender authoring space (Z-up):** Signer faces `-Y`, Right side is `-X`, Left side is `+X`, pedestal rests strictly on `Z = 0.0 m`.
 - **Exported glTF space (Y-up):** Signer faces `+Z`, Right side is `-X`, Left side is `+X`, pedestal rests strictly on `Y = 0.0 m`.
-- **Studio Envelope:** `X in [-1.2, 1.2] m`, `Z in [-1.2, 1.2] m`, height `Y in [0.75, 2.20] m`.
+- In the **studio envelope**, keep X and Z within ±1.2 m. The pedestal starts at Y = 0. The top of the figure must reach 0.75–2.20 m above that floor.
 
 ## Animation & Extensions
 

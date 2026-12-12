@@ -41,7 +41,7 @@
   <line x1="102" y1="128" x2="138" y2="128" stroke="url(#bronze)" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- Luminous Golden (Right) & Cyan (Left) Kinematic Motion Arc Diagram -->
-  
+
         <path d="M106,72 Q76,66 50,86" fill="none" stroke="#f5be4f" stroke-width="2.4" stroke-linecap="round"/>
         <polygon points="46,89 51,80 56,87" fill="#f5be4f"/>
 
@@ -54,5 +54,5 @@
 
   <!-- Footer -->
   <text x="12" y="169" font-family="ui-monospace,monospace" font-size="7.4" fill="#9fb0c8">SIGN S010 · ASL ATLAS</text>
-  <text x="228" y="169" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="700" fill="#f5be4f">OPEN</text>
+  <text x="228" y="169" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="700" fill="#5eead4">BUILT</text>
 </svg>

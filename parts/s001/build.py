@@ -8,7 +8,11 @@ RIG_DIR = os.path.join(REPO_ROOT, "tools", "rig")
 if RIG_DIR not in sys.path:
     sys.path.insert(0, RIG_DIR)
 
-from signer_rig import build_sign_scene  # noqa: E402
+from signer_rig import HANDSHAPES, build_sign_scene  # noqa: E402
+
+# The published HELLO uses a different thumb position from the current shared B.
+# Keep that original pose local so the shared shape stays intact for other signs.
+SALUTE = {**HANDSHAPES["FLAT_B"], "thumb": (22, -48, 34, 24)}
 
 REST_LEFT = {
     "l_shoulder": (-10, -6, -6),
@@ -42,7 +46,7 @@ KEYFRAMES = [
         "r_shoulder": (-70, 28, -12),
         "r_elbow": (-122, 0, 0),
         "r_wrist": (-6, -6, 134),
-        "r_handshape": "FLAT_B",
+        "r_handshape": SALUTE,
         **ACTIVE_LEFT,
     },
     {
@@ -52,7 +56,7 @@ KEYFRAMES = [
         "r_shoulder": (-76, -4, -26),
         "r_elbow": (-88, 0, 0),
         "r_wrist": (-8, 4, 150),
-        "r_handshape": "FLAT_B",
+        "r_handshape": SALUTE,
         **ACTIVE_LEFT,
     },
     {
@@ -62,7 +66,7 @@ KEYFRAMES = [
         "r_shoulder": (-70, -18, -36),
         "r_elbow": (-62, 0, 0),
         "r_wrist": (-6, 8, 154),
-        "r_handshape": "FLAT_B",
+        "r_handshape": SALUTE,
         **ACTIVE_LEFT,
     },
     {

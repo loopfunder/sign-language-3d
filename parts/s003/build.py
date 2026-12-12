@@ -55,6 +55,17 @@ KEYFRAMES = [
         "r_handshape": "ILY",
         **ACTIVE_LEFT,
     },
+    # Restore the outward motion present in the original published clip.
+    {
+        "frame": 40,
+        "torso": (-1, 0, -3),
+        "neck": (3, -6, -7),
+        "r_shoulder": (-76, -14, -30),
+        "r_elbow": (-82, 0, 0),
+        "r_wrist": (-8, -10, 172),
+        "r_handshape": "ILY",
+        **ACTIVE_LEFT,
+    },
     {
         "frame": 48,
         "torso": (0, 0, -2),

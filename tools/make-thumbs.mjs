@@ -170,7 +170,7 @@ function renderSvg(item, built = false) {
   <line x1="102" y1="128" x2="138" y2="128" stroke="url(#bronze)" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- Luminous Golden (Right) & Cyan (Left) Kinematic Motion Arc Diagram -->
-  ${arc}
+${arc}
 
   <!-- Handshape & Handedness telemetry callout -->
   <text x="16" y="45" font-family="ui-monospace,monospace" font-size="6.8" fill="#9fb0c8">${esc(item.spec?.handedness ?? '1-hand').toUpperCase()}</text>
