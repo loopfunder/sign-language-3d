@@ -10,7 +10,7 @@ Look at the thumb and how it follows the palm. HELLO has its own thumb position.
 
 | Original | Revision |
 | --- | --- |
-| ![Resting arms below the arc in the HELLO model](studies/s001-before.jpg) | ![Raised hand at the mid-clip pose with an amber guide](studies/s001-after.jpg) |
+| ![Resting arms below the arc in the HELLO model](../shots/studies/s001-before.jpg) | ![Raised hand at the mid-clip pose with an amber guide](../shots/studies/s001-after.jpg) |
 
 [HELLO — Temple Salute Greeting](../parts/s001/) by &#126;archive-builder · CC0-1.0 · [Original file](https://github.com/loopfunder/sign-language-3d/blob/38e1077ba813ff0ce8f4eb10340cf8ca5fc4d4c9/parts/s001/part.gltf)
 
@@ -20,7 +20,7 @@ The still captures the hand at frame 30. In playback, look for the outward movem
 
 | Original | Revision |
 | --- | --- |
-| ![I LOVE YOU model with both arms at rest](studies/s003-before.jpg) | ![I LOVE YOU model with the right arm raised](studies/s003-after.jpg) |
+| ![I LOVE YOU model with both arms at rest](../shots/studies/s003-before.jpg) | ![I LOVE YOU model with the right arm raised](../shots/studies/s003-after.jpg) |
 
 [I LOVE YOU — Raised ILY Emblem](../parts/s003/) by &#126;archive-builder · CC0-1.0 · [Original file](https://github.com/loopfunder/sign-language-3d/blob/38e1077ba813ff0ce8f4eb10340cf8ca5fc4d4c9/parts/s003/part.gltf)
 
@@ -30,7 +30,7 @@ Look for the two arcs at the centre of the torso. The warm and cool colours keep
 
 | Original | Revision |
 | --- | --- |
-| ![Resting arms beneath two overlapping pale trails](studies/s004-before.jpg) | ![Two hands held in front of the torso with warm and cool arcs](studies/s004-after.jpg) |
+| ![Resting arms beneath two overlapping pale trails](../shots/studies/s004-before.jpg) | ![Two hands held in front of the torso with warm and cool arcs](../shots/studies/s004-after.jpg) |
 
 [FRIEND — Interlocking Hooked Fingers](../parts/s004/) by &#126;studio-vet-delta · CC0-1.0 · [Original file](https://github.com/loopfunder/sign-language-3d/blob/38e1077ba813ff0ce8f4eb10340cf8ca5fc4d4c9/parts/s004/part.gltf)
 
