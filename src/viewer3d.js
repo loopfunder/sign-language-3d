@@ -137,6 +137,56 @@ export const CAMERA_PRESETS = {
   },
 };
 
+// Sample a detached copy once per sign. A static pose misses the fingertips
+// between beats. Moving the camera every frame makes a stroke harder to follow.
+export function measureHandMotion(root, clips) {
+  const bounds = new THREE.Box3();
+  if (!root || !clips.length) return bounds;
+  const rig = root.clone(true);
+  const hands = [];
+  rig.traverse(node => {
+    if (!node.isMesh || !/^(Palm|Knuckle|Phalanx|Thenar)_/.test(node.name)) return;
+    if (!node.geometry.boundingBox) node.geometry.computeBoundingBox();
+    hands.push(node);
+  });
+  if (!hands.length) return bounds;
+
+  const probe = new THREE.AnimationMixer(rig);
+  const box = new THREE.Box3();
+  let duration = 0;
+  for (const clip of clips) {
+    duration = Math.max(duration, clip.duration);
+    const action = probe.clipAction(clip).setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.play();
+  }
+  // Current clips run for 60 frames at 24 fps. Limit the work for longer clips.
+  const steps = THREE.MathUtils.clamp(Math.ceil(duration * 24), 1, 120);
+  for (let i = 0; i <= steps; i++) {
+    probe.setTime(duration * i / steps);
+    rig.updateMatrixWorld(true);
+    for (const hand of hands) {
+      bounds.union(box.copy(hand.geometry.boundingBox).applyMatrix4(hand.matrixWorld));
+    }
+  }
+  probe.stopAllAction();
+  probe.uncacheRoot(rig);
+  return bounds;
+}
+
+export function handCamera(bounds, aspect) {
+  if (!bounds || bounds.isEmpty()) return CAMERA_PRESETS.hands;
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+  const slope = Math.tan(THREE.MathUtils.degToRad(studioFov(aspect) / 2));
+  // Use the nearest depth for perspective. Leave space around fast fingertips.
+  const distance = Math.max(size.x / aspect, size.y) * 0.55 / slope;
+  return {
+    pos: [center.x, center.y, bounds.max.z + Math.max(distance, 0.30)],
+    target: center.toArray(),
+  };
+}
+
 function buildStudioEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
@@ -557,6 +607,8 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   let sphericalPitch = 0.08;
   let sphericalDist = 2.4;
   let userOrbiting = false;
+  let presetKey = 'front';
+  let handBounds = null;
 
   function syncSphericalFromCamera() {
     const offset = camera.position.clone().sub(camTarget);
@@ -635,6 +687,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
   }
 
   function clearActiveModel() {
+    handBounds = null;
     if (mixer) {
       disposeAnimationMixer(mixer, activeGroup, activeClips);
       mixer = null;
@@ -706,6 +759,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
         }
         currentTime = 0;
         setTimeNormalized(0);
+        updateHandCamera();
         onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (${activeClips.length} animation clip${activeClips.length === 1 ? '' : 's'})`);
         return;
       } catch (err) {
@@ -733,12 +787,26 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     scene.add(activeGroup);
     applyTrailVisibility(activeGroup);
     setTimeNormalized(phraseMode ? 0 : 0.5);
+    updateHandCamera();
     onStatus?.(`${item.id.toUpperCase()} · ${item.gloss} (open ticket kinematic preview)`);
   }
 
+  function updateHandCamera() {
+    if (presetKey !== 'hands' || userOrbiting) return;
+    if (!handBounds && activeGroup) handBounds = measureHandMotion(activeGroup, activeClips);
+    const preset = handCamera(handBounds, camera.aspect);
+    camGoalPos.set(...preset.pos);
+    camGoalTarget.set(...preset.target);
+  }
+
   function setCameraPreset(key) {
-    const preset = CAMERA_PRESETS[key] || CAMERA_PRESETS.front;
+    presetKey = Object.hasOwn(CAMERA_PRESETS, key) ? key : 'front';
     userOrbiting = false;
+    if (presetKey === 'hands') {
+      updateHandCamera();
+      return;
+    }
+    const preset = CAMERA_PRESETS[presetKey];
     camGoalPos.set(...preset.pos);
     camGoalTarget.set(...preset.target);
   }
@@ -802,6 +870,7 @@ export function createSignStudio(container, { onTimeUpdate, onClipEnd, onStatus 
     camera.aspect = w / h;
     camera.fov = studioFov(camera.aspect);
     camera.updateProjectionMatrix();
+    updateHandCamera();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, budget.maxPixelRatio));
     renderer.setSize(w, h);
   };
