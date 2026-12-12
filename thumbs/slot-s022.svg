@@ -41,7 +41,7 @@
   <line x1="102" y1="128" x2="138" y2="128" stroke="url(#bronze)" stroke-width="1.8" stroke-linecap="round"/>
 
   <!-- Luminous Golden (Right) & Cyan (Left) Kinematic Motion Arc Diagram -->
-  
+
         <path d="M96,124 Q88,96 96,68" fill="none" stroke="#f5be4f" stroke-width="2.3" stroke-linecap="round"/>
         <polygon points="97,64 100,73 92,71" fill="#f5be4f"/>
         <path d="M144,124 Q152,96 144,68" fill="none" stroke="#45cde8" stroke-width="2.3" stroke-linecap="round"/>
